@@ -1,0 +1,2098 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" translate="no" class="notranslate">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دار الحرف | مكتبة إلكترونية</title>
+<link id="faviconLink" rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='4' fill='%233B5D50'/%3E%3Ctext x='12' y='17' font-size='14' text-anchor='middle' fill='%23F3ECDA' font-family='Georgia,serif'%3Eح%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+  :root{
+    --paper:#F3ECDA; --card:#FBF7EE; --ink:#221D16; --ink-soft:#75695A;
+    --line:#E3D7BB; --cloth:#3B5D50; --cloth-dark:#2B463C; --brass:#AD8A54; --brick:#9A392C;
+    --danger:#9A392C; --success:#3B5D50;
+    --shadow: 0 10px 24px -12px rgba(34,29,22,.28);
+  }
+  *{box-sizing:border-box}
+  html.dark{
+    --paper:#171310; --card:#211B15; --ink:#EFE6D4; --ink-soft:#B4A78E;
+    --line:#332B1E; --cloth:#75A38E; --cloth-dark:#588170; --brass:#D3AE73; --brick:#C36552;
+    --danger:#C36552; --success:#75A38E;
+  }
+  html{overflow-x:hidden;width:100%}
+  body{font-family:'Tajawal',sans-serif;background:var(--paper);color:var(--ink);transition:background .3s,color .3s;overflow-x:hidden;width:100%;max-width:100vw;
+    background-image:radial-gradient(circle at 1px 1px, rgba(34,29,22,.035) 1px, transparent 0); background-size: 22px 22px;}
+  html.dark body{background-image:radial-gradient(circle at 1px 1px, rgba(239,230,212,.035) 1px, transparent 0); background-size:22px 22px;}
+  .serif{font-family:'Amiri','Cormorant Garamond',serif}
+  html[dir="ltr"] .serif{font-family:'Cormorant Garamond',serif}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+  .btn-dark{background:var(--cloth);color:#fff;border-radius:10px;transition:.25s}
+  .btn-dark:hover{background:var(--cloth-dark);transform:translateY(-1px)}
+  .btn-outline{border:1.5px solid var(--line);border-radius:10px;transition:.25s;background:transparent}
+  .btn-outline:hover{border-color:var(--cloth);color:var(--cloth)}
+  .badge{border-radius:999px;font-size:11px;padding:3px 10px;font-weight:700}
+  .no-scrollbar{scrollbar-width:none}
+  .no-scrollbar::-webkit-scrollbar{display:none}
+  .fade-in{animation:fadeIn .4s ease both}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .drawer{transition:transform .35s cubic-bezier(.4,0,.2,1)}
+  .scrollbar-none::-webkit-scrollbar{display:none}
+  .scrollbar-none{scrollbar-width:none;-ms-overflow-style:none}
+  .scroll-fade-x{-webkit-mask-image:linear-gradient(to right,transparent,black 20px,black calc(100% - 20px),transparent);mask-image:linear-gradient(to right,transparent,black 20px,black calc(100% - 20px),transparent)}
+  @media (min-width:640px){.scroll-fade-x{-webkit-mask-image:none;mask-image:none}}
+  .star{color:var(--brass)}
+  .star-rating{position:relative;display:inline-block;color:var(--line);letter-spacing:1px;line-height:1;direction:ltr;unicode-bidi:bidi-override}
+  .star-rating::after{content:'★★★★★';position:absolute;top:0;left:0;color:var(--brass);width:var(--star-pct,0%);overflow:hidden;white-space:nowrap;unicode-bidi:bidi-override}
+  input,select,textarea{background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:9px}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cloth)}
+  .tab-active{background:var(--cloth);color:#fff}
+  .logo-font{font-family:'Amiri',serif;letter-spacing:1px}
+  html[dir="ltr"] .logo-font{font-family:'Cormorant Garamond',serif}
+  html[dir="ltr"] .nav-link{text-transform:uppercase;letter-spacing:1px;font-size:12px}
+  ::selection{background:var(--cloth);color:#fff}
+  .cat-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;z-index:10;color:var(--ink)}
+  .cat-arrow-start{right:-12px}
+  .cat-arrow-end{left:-12px}
+  .img-skeleton{background:linear-gradient(90deg,var(--line) 25%,rgba(0,0,0,.06) 37%,var(--line) 63%);background-size:400% 100%;animation:skeleton-shimmer 1.4s ease infinite}
+  @keyframes skeleton-shimmer{0%{background-position:100% 50%}100%{background-position:0 50%}}
+  .admin-only{display:none}
+  @media (max-width:767px){body{padding-bottom:calc(60px + env(safe-area-inset-bottom))}}
+
+  /* ===== غلاف الكتاب: نسبة 2:3 مع ظل حافة يشبه سماكة الورق (العنصر المميز للتصميم) ===== */
+  .book-cover{position:relative;width:100%;aspect-ratio:2/3;background:var(--paper);border-radius:4px 8px 8px 4px;overflow:hidden;
+    box-shadow: -3px 0 0 rgba(0,0,0,.10) inset, 0 12px 20px -10px rgba(34,29,22,.35);}
+  html[dir="ltr"] .book-cover{border-radius:8px 4px 4px 8px; box-shadow: 3px 0 0 rgba(0,0,0,.10) inset, 0 12px 20px -10px rgba(34,29,22,.35);}
+  .book-cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .prod-card{transition:transform .3s}
+  .prod-card:hover .book-cover{transform:translateY(-4px) rotate(-.6deg)}
+  html[dir="ltr"] .prod-card:hover .book-cover{transform:translateY(-4px) rotate(.6deg)}
+  .book-cover{transition:transform .3s}
+  /* شارة "ركن مطوي" بدل البادج الدائري التقليدي — تحاكي زاوية صفحة مطوية */
+  .fold-badge{position:absolute;top:0;left:0;width:0;height:0;border-style:solid;border-width:46px 46px 0 0;border-color:var(--brick) transparent transparent transparent;z-index:10}
+  html[dir="ltr"] .fold-badge{left:auto;right:0;border-width:46px 0 0 46px;border-color:var(--brick) transparent transparent transparent}
+  .fold-badge span{position:absolute;top:6px;left:-38px;transform:rotate(-45deg);color:#fff;font-size:10px;font-weight:800;width:56px;text-align:center}
+  html[dir="ltr"] .fold-badge span{left:auto;right:-38px;transform:rotate(45deg)}
+  .fold-badge.new-badge{border-color:var(--cloth) transparent transparent transparent}
+  /* خط "الرف" — ظل خشبي أسفل صفوف الكتب بالصفحة الرئيسية */
+  .shelf{position:relative;padding-bottom:22px}
+  .shelf::after{content:'';position:absolute;left:0;right:0;bottom:6px;height:10px;border-radius:3px;
+    background:linear-gradient(180deg, rgba(173,138,84,.35), rgba(173,138,84,0));
+    box-shadow:0 8px 14px -6px rgba(34,29,22,.4)}
+  .edition-chip{border:1.5px solid var(--line);border-radius:8px;padding:8px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+  .edition-chip.active{border-color:var(--cloth);background:var(--cloth);color:#fff}
+  .edition-chip.depleted{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+  .ribbon-tab{border-radius:999px;position:relative}
+</style>
+</head>
+<body class="min-h-screen">
+
+<div id="configBanner" class="hidden bg-amber-100 text-amber-900 text-sm text-center py-2 px-4">
+  ⚠️ لم يتم ربط Supabase بعد — الموقع يعمل ببيانات تجريبية محلية. عدّل SUPABASE_URL و SUPABASE_ANON_KEY أعلى الكود.
+</div>
+
+<div style="background:var(--cloth-dark)" class="text-white text-center text-xs sm:text-sm py-2 px-3">
+  <span id="promoBarText">📖 شحن مجاني عند الطلب فوق 40$</span>
+</div>
+
+<header id="mainHeader" class="sticky top-0 z-40 transition-all duration-300 backdrop-blur border-b" style="border-color:var(--line);background:color-mix(in srgb, var(--paper) 92%, transparent)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2 cursor-pointer" onclick="handleLogoClick()">
+      <img id="headerLogoImg" class="w-9 h-9 rounded-full object-cover hidden">
+      <span class="text-2xl sm:text-3xl font-bold logo-font" id="headerStoreName" style="color:var(--cloth)">دار الحرف</span>
+    </div>
+
+    <nav class="hidden md:flex items-center gap-4 lg:gap-6 text-sm font-bold min-w-0 flex-1" id="mainNav">
+      <a href="#" onclick="showView('home',{genre:null,cat:null,offers:false,search:''});return false" class="nav-link hover:opacity-60 shrink-0">الرئيسية</a>
+      <a href="#" onclick="showView('products',{offers:true,genre:null,cat:null,search:''});return false" class="nav-link hover:opacity-60 shrink-0">العروض</a>
+      <a href="#" onclick="showView('contact');return false" class="nav-link hover:opacity-60 shrink-0">تواصل معنا</a>
+      <a href="#" onclick="adminTab='dashboard';showView('admin');return false" class="admin-only nav-link font-extrabold shrink-0" style="color:var(--brick)">لوحة الإدارة</a>
+    </nav>
+
+    <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+      <div class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-full border shrink-0" style="border-color:var(--line)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="searchInput" oninput="onSearchInput(this.value)" type="text" placeholder="ابحث بعنوان الكتاب أو اسم المؤلف..." class="bg-transparent border-0 text-sm w-48 focus:outline-none">
+      </div>
+      <button onclick="toggleMobileSearch()" class="lg:hidden rounded-full hover:bg-black/5 w-9 h-9 flex items-center justify-center" title="بحث">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button id="myOrdersBtn" onclick="showView('myorders')" class="hidden relative rounded-full hover:bg-black/5 w-9 h-9 items-center justify-center" title="طلباتي">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7 12 3 4 7v10l8 4 8-4V7Z"/><path d="M4 7l8 4 8-4M12 11v10"/></svg>
+      </button>
+      <button onclick="showView('wishlist')" class="relative rounded-full hover:bg-black/5 w-9 h-9">
+        ♡ <span class="js-wish-count absolute -top-1 -left-1 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center hidden" style="background:var(--cloth)"></span>
+      </button>
+      <button id="profileBtn" onclick="onProfileClick()" class="rounded-full hover:bg-black/5 w-9 h-9 text-sm sm:text-base">👤</button>
+      <button onclick="openCart()" class="relative rounded-full hover:bg-black/5 w-9 h-9">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:inline"><path d="M4 4h1.5l2.1 11.6a2 2 0 0 0 2 1.65h7.7a2 2 0 0 0 2-1.55l1.2-6.7H6.2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+        <span class="js-cart-count absolute -top-1 -left-1 text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center hidden" style="background:var(--cloth)"></span>
+      </button>
+      <button onclick="toggleLang()" class="hidden sm:inline-flex p-2 rounded-full hover:bg-black/5 w-9 h-9 text-xs font-bold items-center justify-center" title="Change language">
+        <span id="langLabel">EN</span>
+      </button>
+      <button onclick="toggleDark()" class="hidden sm:inline-flex p-2 rounded-full hover:bg-black/5 w-9 h-9">
+        <span id="darkIcon">🌙</span>
+      </button>
+      <button class="md:hidden rounded-full hover:bg-black/5 w-9 h-9 flex items-center justify-center" onclick="document.getElementById('mobileNav').classList.toggle('hidden')">☰</button>
+    </div>
+  </div>
+  <div id="mobileSearchBar" class="hidden lg:hidden border-t px-4 py-3" style="border-color:var(--line)">
+    <div class="flex items-center gap-2 px-3 py-2 rounded-full border" style="border-color:var(--line)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="shrink-0"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="searchInputMobile" oninput="onSearchInput(this.value)" type="text" placeholder="ابحث بعنوان الكتاب أو المؤلف..." class="bg-transparent border-0 text-sm w-full focus:outline-none">
+    </div>
+  </div>
+  <div id="mobileNav" class="hidden md:hidden border-t px-4 py-3 flex flex-col gap-3 text-sm font-bold" style="border-color:var(--line)">
+    <a href="#" onclick="showView('home',{genre:null,cat:null,offers:false,search:''});return false">الرئيسية</a>
+    <a href="#" onclick="showView('products',{offers:true,genre:null,cat:null,search:''});return false">العروض</a>
+    <a href="#" onclick="adminTab='dashboard';showView('admin');return false" class="admin-only font-extrabold" style="color:var(--brick)">لوحة الإدارة</a>
+    <a href="#" onclick="toggleDark();return false">🌙 الوضع الليلي</a>
+    <a href="#" onclick="toggleLang();return false">🌐 EN / AR</a>
+  </div>
+</header>
+
+<main id="app" class="max-w-7xl mx-auto px-4 sm:px-6"></main>
+
+<footer class="mt-20 border-t" style="border-color:var(--line)">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-14 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-8 text-sm">
+    <div>
+      <div class="text-2xl font-extrabold mb-3 logo-font" id="footerStoreName" style="color:var(--cloth)">دار الحرف</div>
+      <p class="text-[color:var(--ink-soft)] leading-7" id="footerAboutText">مكتبتك الأولى للكتب الورقية والنسخ الخاصة، بتوصيل موثوق ودفع عند الاستلام.</p>
+    </div>
+    <div>
+      <div class="font-bold mb-3" id="footerQuickLinksTitle">روابط سريعة</div>
+      <ul class="space-y-2 text-[color:var(--ink-soft)]">
+        <li><a href="#" onclick="showView('home',{genre:null,cat:null,offers:false,search:''});return false" class="hover:text-[color:var(--cloth)]">الرئيسية</a></li>
+        <li><a href="#" onclick="showView('products',{offers:false,search:'',genre:null,cat:null});return false" class="hover:text-[color:var(--cloth)]">كل الكتب</a></li>
+        <li><a href="#" onclick="showView('contact');return false" class="hover:text-[color:var(--cloth)]">تواصل معنا</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-bold mb-3" id="footerContactTitle">تواصل معنا</div>
+      <ul class="space-y-2 text-[color:var(--ink-soft)]">
+        <li id="footerWhatsapp">واتساب: +961 70 123 456</li>
+        <li id="footerEmail">info@daralharf.com</li>
+      </ul>
+    </div>
+    <div>
+      <div class="font-bold mb-3" id="footerNewsletterTitle">نادي القرّاء</div>
+      <div class="flex gap-2">
+        <input id="newsletterEmail" placeholder="بريدك الإلكتروني" class="flex-1 px-3 py-2 text-sm">
+        <button onclick="subscribeNewsletter()" class="btn-dark px-4 py-2 text-sm font-bold">اشترك</button>
+      </div>
+    </div>
+  </div>
+  <div class="text-center text-xs text-[color:var(--ink-soft)] pb-6" id="copyrightLine">© 2026 دار الحرف. جميع الحقوق محفوظة.</div>
+</footer>
+
+<div id="cartOverlay" class="fixed inset-0 bg-black/40 z-50 hidden" onclick="closeCart()"></div>
+<aside id="cartDrawer" class="drawer fixed top-0 left-0 h-full w-full sm:w-[430px] md:w-[820px] z-50 translate-x-[-100%] flex flex-col" style="background:var(--card)">
+  <div class="flex items-center justify-between p-5 border-b shrink-0" style="border-color:var(--line)">
+    <h3 class="text-lg font-extrabold serif" id="cartTitleEl">سلة الكتب</h3>
+    <button onclick="closeCart()" class="text-xl">✕</button>
+  </div>
+  <div class="flex-1 overflow-hidden flex flex-col md:flex-row min-h-0">
+    <div id="cartItemsWrap" class="flex-1 overflow-y-auto p-5 space-y-4 md:border-l" style="border-color:var(--line)"></div>
+    <div class="md:w-[340px] md:shrink-0 overflow-y-auto p-5 space-y-3" style="background:var(--paper)">
+      <div class="hidden md:block font-extrabold text-sm mb-1" id="orderSummaryLabel">ملخص الطلب</div>
+      <div class="flex gap-2">
+        <input id="couponInput" placeholder="كود الخصم" class="flex-1 px-3 py-2 text-sm">
+        <button onclick="applyCoupon()" class="btn-outline px-4 py-2 text-sm font-bold">تطبيق</button>
+      </div>
+      <div class="flex justify-between text-sm"><span id="cartSubtotalLabel">المجموع الفرعي</span><span id="cartSubtotal">$0.00</span></div>
+      <div id="cartDiscountRow" class="hidden flex justify-between text-sm" style="color:var(--success)"><span>الخصم</span><span id="cartDiscount">$0.00</span></div>
+      <div id="cartShippingRow" class="hidden flex justify-between text-sm"><span>التوصيل</span><span id="cartShipping">$0.00</span></div>
+      <div class="flex justify-between font-extrabold text-base pt-2 border-t" style="border-color:var(--line)"><span id="cartTotalLabel">الإجمالي</span><span id="cartTotal">$0.00</span></div>
+      <input id="custName" placeholder="الاسم الكامل" class="w-full px-3 py-2 text-sm">
+      <input id="custPhone" placeholder="رقم الهاتف" class="w-full px-3 py-2 text-sm">
+      <select id="savedAddressSelect" onchange="applySavedAddress(this.value)" class="w-full px-3 py-2 text-sm hidden">
+        <option value="">📍 اختر من عناوينك المحفوظة...</option>
+      </select>
+      <input id="custCity" placeholder="المدينة / المنطقة" class="w-full px-3 py-2 text-sm">
+      <input id="custAddress" placeholder="العنوان بالتفصيل" class="w-full px-3 py-2 text-sm">
+      <label class="flex items-center gap-2 text-xs text-[color:var(--ink-soft)] cursor-pointer">
+        <input type="checkbox" id="saveAddressCheckbox"> احفظ هذا العنوان لطلباتي القادمة
+      </label>
+      <button id="sendOrderBtn" onclick="checkoutViaWhatsapp()" class="w-full py-3 font-bold rounded-2xl flex items-center justify-center gap-2" style="background:#25D366;color:white">
+        إتمام الطلب عبر واتساب
+      </button>
+      <div class="flex items-center justify-center gap-1.5 text-[11px] text-[color:var(--ink-soft)] pt-1">🔒 <span>دفع آمن عند الاستلام</span></div>
+    </div>
+  </div>
+</aside>
+
+<div id="loginModal" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4">
+  <div class="card w-full max-w-sm p-6 sm:p-8 fade-in relative">
+    <button onclick="closeLogin()" class="absolute top-4 left-4 text-xl">✕</button>
+    <div class="text-center mb-6">
+      <div class="text-2xl font-extrabold logo-font" style="color:var(--cloth)">دار الحرف</div>
+      <div class="text-xl font-extrabold mt-2" id="loginTitle">مرحباً بك مجدداً</div>
+      <div class="text-sm text-[color:var(--ink-soft)]" id="loginSubtitleEl">سجل دخولك للمتابعة</div>
+    </div>
+    <div class="space-y-3" id="authFormStep">
+      <input id="loginFullName" placeholder="الاسم الكامل" class="w-full px-4 py-3 text-sm hidden">
+      <input id="loginEmail" type="email" placeholder="example@email.com" class="w-full px-4 py-3 text-sm">
+      <input id="loginPassword" type="password" placeholder="كلمة المرور" class="w-full px-4 py-3 text-sm">
+      <div id="loginError" class="text-xs text-[color:var(--danger)] hidden"></div>
+      <button id="loginSubmitBtn" onclick="loginWithEmail()" class="btn-dark w-full py-3 font-bold">تسجيل الدخول</button>
+      <div class="flex justify-center text-xs text-[color:var(--ink-soft)] pt-1">
+        <a href="#" onclick="toggleAuthMode();return false" id="toggleAuthLink" class="hover:underline font-bold">ليس لديك حساب؟ إنشاء حساب</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="fixed bottom-24 right-6 sm:bottom-6 z-[60] hidden"></div>
+
+<nav id="mobileBottomNav" class="md:hidden fixed bottom-0 inset-x-0 z-40 flex items-stretch border-t" style="background:var(--card);border-color:var(--line);padding-bottom:env(safe-area-inset-bottom)">
+  <button onclick="showView('home',{genre:null,cat:null,offers:false,search:''})" class="flex-1 flex flex-col items-center justify-center gap-1 py-2" style="color:var(--ink)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+    <span class="text-[10px] font-bold">الرئيسية</span>
+  </button>
+  <button onclick="showView('products',{offers:false,genre:null,cat:null,search:''})" class="flex-1 flex flex-col items-center justify-center gap-1 py-2" style="color:var(--ink)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span class="text-[10px] font-bold">المكتبة</span>
+  </button>
+  <button onclick="openCart()" class="relative flex-1 flex flex-col items-center justify-center gap-1 py-2" style="color:var(--ink)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h1.5l2.1 11.6a2 2 0 0 0 2 1.65h7.7a2 2 0 0 0 2-1.55l1.2-6.7H6.2"/><circle cx="9" cy="20" r="1"/><circle cx="17" cy="20" r="1"/></svg>
+    <span class="text-[10px] font-bold">السلة</span>
+    <span class="js-cart-count absolute top-0 right-[27%] text-white text-[10px] rounded-full w-4 h-4 flex items-center justify-center hidden" style="background:var(--cloth)"></span>
+  </button>
+  <button onclick="onProfileClick()" class="flex-1 flex flex-col items-center justify-center gap-1 py-2" style="color:var(--ink)">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+    <span class="text-[10px] font-bold">حسابي</span>
+  </button>
+</nav>
+
+<script>
+/* =========================================================================================
+   دار الحرف — مكتبة إلكترونية — ملف واحد شامل (Frontend + Supabase Backend)
+   نظام الأصناف: أنواع أدبية (بدل رجال/نساء/أطفال) — نظام النسخ: طبعة الكتاب (بدل اللون/المقاس)
+   ========================================================================================= */
+
+const SUPABASE_URL = "https://fhqgcazuinqcslhqcaaq.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZocWdjYXp1aW5xY3NsaHFjYWFxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc5OTYwNDYsImV4cCI6MjEwMzU3MjA0Nn0.nmvxE5SqnWQKCDu9Pj8VcSDVJXJEkl9eIaYsAdsnpAA";
+
+let supa = null;
+let DEMO_MODE = true;
+if (SUPABASE_URL && SUPABASE_ANON_KEY) {
+  supa = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  DEMO_MODE = false;
+} else {
+  document.getElementById('configBanner').classList.remove('hidden');
+}
+
+function escapeHtml(str){
+  if (str === null || str === undefined) return '';
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+function safeHref(url){
+  if (!url) return '';
+  const trimmed = String(url).trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : '';
+}
+
+/* -------------------- الأنواع الأدبية (تحل محل رجال/نساء/أطفال) -------------------- */
+const BOOK_GENRES = ["أدب وروايات","سِيَر وتنمية بشرية","علوم ومعرفة","دين وفكر","تاريخ وتراث","أطفال ويافعون","شعر"];
+const DEFAULT_CATEGORIES = [
+  {name:"روايات عربية", genre:"أدب وروايات"},
+  {name:"روايات مترجمة", genre:"أدب وروايات"},
+  {name:"قصص قصيرة", genre:"أدب وروايات"},
+  {name:"سِيَر ومذكرات", genre:"سِيَر وتنمية بشرية"},
+  {name:"تطوير الذات", genre:"سِيَر وتنمية بشرية"},
+  {name:"علم نفس", genre:"علوم ومعرفة"},
+  {name:"فلسفة", genre:"علوم ومعرفة"},
+  {name:"تفسير وحديث", genre:"دين وفكر"},
+  {name:"فكر إسلامي", genre:"دين وفكر"},
+  {name:"تاريخ العرب", genre:"تاريخ وتراث"},
+  {name:"حكايات مصورة", genre:"أطفال ويافعون"},
+  {name:"مرحلة اليافعين", genre:"أطفال ويافعون"},
+  {name:"دواوين شعر", genre:"شعر"},
+];
+/* أشكال إصدار الكتاب — تحل محل "الألوان"، بلا نظام مقاسات إطلاقاً */
+const EDITION_PRESETS = ["غلاف ورقي","غلاف فني (كرتونيه)","نسخة خاصة موقّعة"];
+
+let DEMO_PRODUCTS = [
+  {id:1, name:"ظل الريح", author:"كارلوس رويث ثافون", publisher:"دار الآداب", language:"العربية", pages:520,
+   description:"رواية غامضة تدور أحداثها في برشلونة، عن كتاب نادر يغيّر مصير من يقرأه.",
+   price:14.5, old_price:19.0, discount_percent:24, is_new:false, genre:"أدب وروايات", category:"روايات مترجمة",
+   editions:[{name:"غلاف ورقي", images:["https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600"], stock:14},
+             {name:"غلاف فني (كرتونيه)", images:["https://images.unsplash.com/photo-1512820790803-83ca734da794?w=600"], stock:5}],
+   isbn:"9789953", rating:4.8, reviews_count:132},
+  {id:2, name:"عادات النجاح السبع", author:"ستيفن كوفي", publisher:"جرير", language:"العربية", pages:360,
+   description:"مرجع عملي لتطوير الذات وبناء عادات فعّالة في العمل والحياة.",
+   price:11.0, old_price:null, discount_percent:0, is_new:true, genre:"سِيَر وتنمية بشرية", category:"تطوير الذات",
+   editions:[{name:"غلاف ورقي", images:["https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=600"], stock:20}],
+   isbn:"9786038", rating:4.6, reviews_count:98},
+  {id:3, name:"موجز تاريخ الزمن", author:"ستيفن هوكينغ", publisher:"مكتبة الأسرة", language:"العربية", pages:280,
+   description:"شرح مبسّط لأصل الكون والزمكان لعامة القرّاء.",
+   price:9.5, old_price:null, discount_percent:0, is_new:false, genre:"علوم ومعرفة", category:"فلسفة",
+   editions:[{name:"غلاف ورقي", images:["https://images.unsplash.com/photo-1521123845560-14093637aa7d?w=600"], stock:9}],
+   isbn:"9789775", rating:4.5, reviews_count:71},
+  {id:4, name:"في ظلال القرآن", author:"سيد قطب", publisher:"دار الشروق", language:"العربية", pages:1200,
+   description:"تفسير أدبي معاصر لمعاني القرآن الكريم، بأسلوب أدبي رفيع.",
+   price:22.0, old_price:null, discount_percent:0, is_new:false, genre:"دين وفكر", category:"تفسير وحديث",
+   editions:[{name:"غلاف فني (كرتونيه)", images:["https://images.unsplash.com/photo-1481627834876-b7833e8f5570?w=600"], stock:6}],
+   isbn:"9789775221", rating:4.9, reviews_count:44},
+  {id:5, name:"الأمير الصغير", author:"أنطوان دو سانت-إكزوبيري", publisher:"دار الفارابي", language:"العربية", pages:96,
+   description:"حكاية خالدة عن الصداقة والبراءة، للأطفال ومن كبروا معهم.",
+   price:6.5, old_price:8.0, discount_percent:19, is_new:false, genre:"أطفال ويافعون", category:"حكايات مصورة",
+   editions:[{name:"غلاف ورقي", images:["https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600"], stock:30},
+             {name:"نسخة خاصة موقّعة", images:["https://images.unsplash.com/photo-1476275466078-4007374efbbe?w=600"], stock:0}],
+   isbn:"9782070", rating:4.9, reviews_count:210},
+  {id:6, name:"ديوان المتنبي", author:"أبو الطيب المتنبي", publisher:"دار صادر", language:"العربية", pages:640,
+   description:"مختارات من أشعار شاعر العربية الأكبر.",
+   price:12.0, old_price:null, discount_percent:0, is_new:true, genre:"شعر", category:"دواوين شعر",
+   editions:[{name:"غلاف ورقي", images:["https://images.unsplash.com/photo-1495640388908-05fa85288e61?w=600"], stock:11}],
+   isbn:"9789953DS", rating:4.7, reviews_count:38},
+];
+let DEMO_ORDERS = [];
+let DEMO_SETTINGS = {store_name:"دار الحرف", whatsapp:"+961 70 123 456", email:"info@daralharf.com", currency:"USD",
+  logo_url:"", hero_image_url:"", phones:[], social_facebook:"", social_instagram:"", social_tiktok:"", social_twitter:"",
+  address:"", maps_link:"", shipping_mode:"none", shipping_flat_price:0};
+let DEMO_COUPONS = [{code:"READ10", discount_percent:10, active:true}];
+let DEMO_CATEGORIES = [...DEFAULT_CATEGORIES];
+
+/* -------------------- الحالة العامة -------------------- */
+let state = {
+  view:'home', products:[], categories:[], coupons:[],
+  cart: JSON.parse(localStorage.getItem('harf_cart')||'[]'),
+  wishlist: JSON.parse(localStorage.getItem('harf_wishlist')||'[]'),
+  user:null, isAdmin:false, settings:DEMO_SETTINGS,
+  filters:{cat:null, genre:null, offers:false, search:''}, coupon:null,
+};
+function saveLocal(){
+  localStorage.setItem('harf_cart', JSON.stringify(state.cart));
+  localStorage.setItem('harf_wishlist', JSON.stringify(state.wishlist));
+}
+function fmtPrice(n){ return `$${Number(n).toFixed(2)}`; }
+function isProductNew(p){
+  if (!p.is_new || !p.created_at) return false;
+  return (Date.now() - new Date(p.created_at).getTime()) < 30*24*60*60*1000;
+}
+function isOfferActive(p){
+  if (!(p.discount_percent>0)) return false;
+  if (p.offer_ends_at && Date.now() > new Date(p.offer_ends_at).getTime()) return false;
+  return true;
+}
+function generateRandomCode(prefix=''){
+  return `${prefix}${Date.now().toString().slice(-5)}${Math.floor(100+Math.random()*900)}`;
+}
+function generateUniqueIsbn(){
+  const existing = new Set((state.products||[]).map(p=>String(p.isbn||'')));
+  let code, attempts=0;
+  do{ code = '978'+String(Math.floor(1000000+Math.random()*9000000)); attempts++; }while(existing.has(code)&&attempts<50);
+  return code;
+}
+
+/* -------------------- تعدد اللغات -------------------- */
+const I18N = {
+  ar:{
+    home:"الرئيسية", products:"الكتب", offers:"العروض", contact:"تواصل معنا", adminPanel:"لوحة الإدارة",
+    searchPlaceholder:"ابحث عن كتاب...", promoBar:"📖 شحن مجاني عند الطلب فوق 40$",
+    heroTitle:"لكل قارئ رفّ<br>يستحق أن يُملأ",
+    heroSubtitle:"آلاف العناوين من الأدب والفكر والعلوم، بأسعار عادلة وتوصيل موثوق لبيتك.",
+    shopNow:"تصفّح المكتبة", learnMore:"من نحن",
+    qualityBadge:"📦 تغليف عناية", qualityDesc:"كل كتاب يوضّب بعناية قبل الشحن",
+    supportBadge:"🎧 دعم القرّاء", supportDesc:"نساعدك تختار كتابك القادم",
+    exclusiveOffers:"عروض القراءة", newArrivals:"وصل حديثاً", featuredProducts:"مختارات المكتبة",
+    bestSellers:"الأكثر مبيعاً", viewAll:"عرض الكل",
+    newsletterTitle:"انضم لنادي القرّاء", newsletterDesc:"إصدارات جديدة وعروض حصرية أول بأول إلى بريدك",
+    emailPlaceholder:"بريدك الإلكتروني", subscribe:"اشترك",
+    footerQuickLinks:"روابط سريعة", footerContact:"تواصل معنا", footerNewsletter:"نادي القرّاء",
+    footerAbout:"مكتبتك الأولى للكتب الورقية والنسخ الخاصة، بتوصيل موثوق ودفع عند الاستلام.",
+    copyrightText:"© 2026 دار الحرف. جميع الحقوق محفوظة.",
+    cartTitle:"سلة الكتب", cartSubtotal:"المجموع الفرعي", cartDiscount:"الخصم", cartTotal:"الإجمالي",
+    orderSummary:"ملخص الطلب", secureCheckout:"دفع آمن عند الاستلام",
+    couponPlaceholder:"كود الخصم", apply:"تطبيق",
+    fullNamePlaceholder:"الاسم الكامل", phonePlaceholder:"رقم الهاتف", addressPlaceholder:"العنوان بالتفصيل",
+    sendOrderWhatsapp:"إتمام الطلب عبر واتساب",
+    loginTitleBack:"مرحباً بك مجدداً", createAccountTitle:"إنشاء حساب جديد", loginSubtitle:"سجل دخولك للمتابعة",
+    emailInputPlaceholder:"example@email.com", passwordPlaceholder:"كلمة المرور", loginBtn:"تسجيل الدخول",
+    noAccount:"ليس لديك حساب؟ إنشاء حساب", haveAccount:"لديك حساب؟ تسجيل الدخول",
+    shopByGenre:"تصفّح حسب النوع الأدبي", changeGenre:"← تغيير النوع", changeCategory:"← تغيير التصنيف",
+    productsWord:"كتاب", sortBy:"ترتيب حسب", sortDefault:"ترتيب حسب", priceLowHigh:"السعر: من الأقل للأعلى",
+    priceHighLow:"السعر: من الأعلى للأقل", newest:"الأحدث", noProductsFound:"لا توجد كتب مطابقة.",
+    addToCart:"أضف إلى السلة", viewProduct:"عرض الكتاب", editionLabel:"الإصدار",
+    descriptionLabel:"نبذة عن الكتاب", similarProducts:"كتب مشابهة", codBadge:"💵 الدفع عند الاستلام",
+    reviewsLabel:"آراء القرّاء", loadingReviews:"جارِ تحميل التقييمات...", noReviewsYet:"لا توجد تقييمات بعد — كن أول من يقيّم هذا الكتاب!",
+    reviewsCountWord:"تقييم", writeReviewTitle:"شاركنا رأيك", reviewCommentPlaceholder:"ما رأيك بهذا الكتاب؟ (اختياري)",
+    submitReviewBtn:"إرسال التقييم", reviewsDemoNote:"التقييمات تحتاج ربط Supabase لتعمل.",
+    contactTitle:"تواصل معنا", contactDesc:"يسعدنا تواصلك معنا لأي استفسار عن الكتب أو الطلبات",
+    contactNumbers:"أرقام التواصل", locationLabel:"الموقع الجغرافي", openInMaps:"فتح في خرائط جوجل ↗",
+    followUs:"تابعنا على", yourName:"الاسم الكامل", yourEmail:"البريد الإلكتروني", yourMessage:"رسالتك", send:"إرسال",
+    wishlistTitle:"المفضلة", wishlistEmpty:"قائمة المفضلة فارغة", cartEmpty:"سلتك فارغة",
+    quickView:"عرض سريع", categoriesLabel:"الأنواع الأدبية",
+    allWord:"الكل", categoryWord:"التصنيف", discountWord:"خصم", noCategoriesYet:"لا توجد تصنيفات بعد لهذا النوع",
+    offersEmptyTitle:"لا توجد عروض حالياً", offersEmptyDesc:"تصفّح المكتبة وتابعنا لمعرفة أحدث العروض فور توفرها",
+    authorLabel:"المؤلف", publisherLabel:"دار النشر", pagesLabel:"عدد الصفحات", languageLabel:"اللغة", isbnLabel:"الرقم المرجعي",
+    adminDashboard:"الرئيسية", adminProducts:"الكتب", adminCategories:"التصنيفات", adminOrders:"الطلبات",
+    adminCoupons:"الكوبونات", adminSettings:"الإعدادات", adminLogout:"تسجيل الخروج", adminPanelTitle:"لوحة الإدارة",
+    totalSales:"إجمالي المبيعات", totalOrders:"الطلبات", totalProducts:"عدد الكتب", recentOrders:"أحدث الطلبات",
+    manageProducts:"إدارة الكتب", addProduct:"+ إضافة كتاب", manageCategories:"إدارة التصنيفات",
+    manageOrders:"إدارة الطلبات", manageCoupons:"إدارة الكوبونات", storeSettings:"إعدادات المتجر",
+    outOfStock:"نفدت النسخ", maxQtyReached:"هذه أقصى كمية متوفرة", soldOutSelection:"عذراً، نفدت نسخ هذا الإصدار",
+    addedToCartToast:"تمت الإضافة إلى السلة 📚", pieceWord:"نسخة",
+  },
+  en:{
+    home:"Home", products:"Books", offers:"Offers", contact:"Contact Us", adminPanel:"Admin Panel",
+    searchPlaceholder:"Search books...", promoBar:"📖 Free shipping over $40",
+    heroTitle:"Every reader deserves<br>a shelf worth filling",
+    heroSubtitle:"Thousands of titles across literature, ideas and science, fair prices and reliable delivery.",
+    shopNow:"Browse the library", learnMore:"About us",
+    qualityBadge:"📦 Careful packing", qualityDesc:"Every book wrapped with care before shipping",
+    supportBadge:"🎧 Reader support", supportDesc:"We help you find your next read",
+    exclusiveOffers:"Reading Deals", newArrivals:"New Arrivals", featuredProducts:"Editor's Picks",
+    bestSellers:"Best Sellers", viewAll:"View All",
+    newsletterTitle:"Join the Readers' Club", newsletterDesc:"New releases and exclusive offers straight to your inbox",
+    emailPlaceholder:"Your email", subscribe:"Subscribe",
+    footerQuickLinks:"Quick Links", footerContact:"Contact Us", footerNewsletter:"Readers' Club",
+    footerAbout:"Your first destination for print books and special editions, with reliable cash-on-delivery.",
+    copyrightText:"© 2026 Dar Al-Harf. All rights reserved.",
+    cartTitle:"Book Basket", cartSubtotal:"Subtotal", cartDiscount:"Discount", cartTotal:"Total",
+    orderSummary:"Order Summary", secureCheckout:"Secure checkout on delivery",
+    couponPlaceholder:"Discount code", apply:"Apply",
+    fullNamePlaceholder:"Full name", phonePlaceholder:"Phone number", addressPlaceholder:"Full address",
+    sendOrderWhatsapp:"Complete Order via WhatsApp",
+    loginTitleBack:"Welcome back", createAccountTitle:"Create New Account", loginSubtitle:"Sign in to continue",
+    emailInputPlaceholder:"example@email.com", passwordPlaceholder:"Password", loginBtn:"Sign In",
+    noAccount:"Don't have an account? Sign up", haveAccount:"Have an account? Sign in",
+    shopByGenre:"Browse by Genre", changeGenre:"← Change Genre", changeCategory:"← Change Category",
+    productsWord:"books", sortBy:"Sort by", sortDefault:"Sort by", priceLowHigh:"Price: Low to High",
+    priceHighLow:"Price: High to Low", newest:"Newest", noProductsFound:"No matching books found.",
+    addToCart:"Add to Basket", viewProduct:"View Book", editionLabel:"Edition",
+    descriptionLabel:"About this book", similarProducts:"Similar Books", codBadge:"💵 Cash on Delivery",
+    reviewsLabel:"Reader Reviews", loadingReviews:"Loading reviews...", noReviewsYet:"No reviews yet — be the first to review this book!",
+    reviewsCountWord:"reviews", writeReviewTitle:"Write a Review", reviewCommentPlaceholder:"Share your thoughts (optional)",
+    submitReviewBtn:"Submit Review", reviewsDemoNote:"Reviews require Supabase to be connected.",
+    contactTitle:"Contact Us", contactDesc:"We'd love to hear from you about books or orders",
+    contactNumbers:"Contact Numbers", locationLabel:"Location", openInMaps:"Open in Google Maps ↗",
+    followUs:"Follow Us", yourName:"Full name", yourEmail:"Email address", yourMessage:"Your message", send:"Send",
+    wishlistTitle:"Wishlist", wishlistEmpty:"Your wishlist is empty", cartEmpty:"Your basket is empty",
+    quickView:"Quick View", categoriesLabel:"Genres",
+    allWord:"All", categoryWord:"Category", discountWord:"Sale", noCategoriesYet:"No categories yet for this genre",
+    offersEmptyTitle:"No offers right now", offersEmptyDesc:"Browse the library and check back soon for deals",
+    authorLabel:"Author", publisherLabel:"Publisher", pagesLabel:"Pages", languageLabel:"Language", isbnLabel:"Reference No.",
+    adminDashboard:"Dashboard", adminProducts:"Books", adminCategories:"Categories", adminOrders:"Orders",
+    adminCoupons:"Coupons", adminSettings:"Settings", adminLogout:"Log Out", adminPanelTitle:"Admin Panel",
+    totalSales:"Total Sales", totalOrders:"Orders", totalProducts:"Total Books", recentOrders:"Recent Orders",
+    manageProducts:"Manage Books", addProduct:"+ Add Book", manageCategories:"Manage Categories",
+    manageOrders:"Manage Orders", manageCoupons:"Manage Coupons", storeSettings:"Store Settings",
+    outOfStock:"Out of stock", maxQtyReached:"Maximum available quantity", soldOutSelection:"Sorry, this edition is out of stock",
+    addedToCartToast:"Added to basket 📚", pieceWord:"copies",
+  }
+};
+Object.assign(I18N.ar, {
+  productCol:"الكتاب", genreCol:"النوع", categoryCol:"التصنيف", priceCol:"السعر", stockCol:"النسخ", actionsCol:"إجراءات",
+  editWord:"تعديل", deleteWord:"حذف", noOrdersYet:"لا توجد طلبات بعد", noProductsYet:"لا توجد كتب بعد",
+  couponCodePlaceholder:"الكود (مثال: READ20)", discountPercentPlaceholder:"نسبة الخصم %", addCouponBtn:"إضافة كوبون",
+  codeCol:"الكود", discountCol:"الخصم", statusCol:"الحالة", activeWord:"نشط", pausedWord:"موقوف",
+  storeNameLabel:"اسم المتجر", storeLogoLabel:"شعار المتجر", uploadNewLogo:"📷 رفع شعار جديد",
+  orPasteLogoUrl:"أو ألصق رابط الشعار مباشرة", heroImageLabel:"صورة أعلى الصفحة الرئيسية",
+  uploadNewImage:"📷 رفع صورة جديدة", orPasteImageUrl:"أو ألصق رابط الصورة مباشرة",
+  mainWhatsappLabel:"رقم واتساب الرئيسي (لاستقبال الطلبات)", emailLabel:"البريد الإلكتروني", currencyLabel:"العملة",
+  extraPhonesLabel:'أرقام هاتف إضافية (تظهر بصفحة "تواصل معنا")', addNumberBtn:"+ إضافة رقم",
+  socialLinksLabel:"روابط التواصل الاجتماعي", facebookLinkPlaceholder:"رابط فيسبوك", instagramLinkPlaceholder:"رابط إنستغرام",
+  tiktokLinkPlaceholder:"رابط تيك توك", twitterLinkPlaceholder:"رابط X (تويتر)",
+  addressPlaceholder2:"العنوان بالتفصيل", mapsLinkPlaceholder:"رابط خرائط Google",
+  statusPending:"قيد المعالجة", statusShipped:"تم الشحن", statusDelivered:"تم التسليم", statusRejected:"مرفوض", statusCancelled:"ملغي",
+  adminLoginRequired:"يجب تسجيل الدخول بحساب أدمن للوصول إلى لوحة الإدارة.", notAuthorizedTitle:"غير مصرّح لك",
+  notAuthorizedDesc:"حسابك الحالي ليس لديه صلاحية الوصول للوحة الإدارة.", logoutTryAnother:"تسجيل الخروج وتجربة حساب آخر",
+  goToAdminPanel:"الذهاب إلى لوحة الإدارة", allProductsTitle:"كل الكتب", searchByOrderNumber:"🔍 ابحث برقم الطلب...",
+  filterWord:"الفلاتر", clearAllWord:"مسح الكل", priceWord:"السعر", editionsFilterLabel:"نوع الإصدار",
+});
+Object.assign(I18N.en, {
+  productCol:"Book", genreCol:"Genre", categoryCol:"Category", priceCol:"Price", stockCol:"Copies", actionsCol:"Actions",
+  editWord:"Edit", deleteWord:"Delete", noOrdersYet:"No orders yet", noProductsYet:"No books yet",
+  couponCodePlaceholder:"Code (e.g. READ20)", discountPercentPlaceholder:"Discount %", addCouponBtn:"Add Coupon",
+  codeCol:"Code", discountCol:"Discount", statusCol:"Status", activeWord:"Active", pausedWord:"Paused",
+  storeNameLabel:"Store Name", storeLogoLabel:"Store Logo", uploadNewLogo:"📷 Upload New Logo",
+  orPasteLogoUrl:"Or paste the logo URL directly", heroImageLabel:"Homepage hero image",
+  uploadNewImage:"📷 Upload New Image", orPasteImageUrl:"Or paste the image URL directly",
+  mainWhatsappLabel:"Main WhatsApp Number", emailLabel:"Email", currencyLabel:"Currency",
+  extraPhonesLabel:'Extra phone numbers', addNumberBtn:"+ Add Number",
+  socialLinksLabel:"Social Media Links", facebookLinkPlaceholder:"Facebook link", instagramLinkPlaceholder:"Instagram link",
+  tiktokLinkPlaceholder:"TikTok link", twitterLinkPlaceholder:"X (Twitter) link",
+  addressPlaceholder2:"Detailed address", mapsLinkPlaceholder:"Google Maps link",
+  statusPending:"Processing", statusShipped:"Shipped", statusDelivered:"Delivered", statusRejected:"Rejected", statusCancelled:"Cancelled",
+  adminLoginRequired:"You must log in with an admin account.", notAuthorizedTitle:"Not Authorized",
+  notAuthorizedDesc:"Your account does not have admin access.", logoutTryAnother:"Log out and try another account",
+  goToAdminPanel:"Go to Admin Panel", allProductsTitle:"All Books", searchByOrderNumber:"🔍 Search by order number...",
+  filterWord:"Filter", clearAllWord:"Clear all", priceWord:"Price", editionsFilterLabel:"Edition",
+});
+let currentLang = localStorage.getItem('harf_lang') || 'ar';
+function t(key){ return (I18N[currentLang] && I18N[currentLang][key]) ?? I18N.ar[key] ?? key; }
+function applyLangToDocument(){
+  document.documentElement.lang = currentLang;
+  document.documentElement.dir = currentLang==='ar' ? 'rtl' : 'ltr';
+  document.getElementById('promoBarText').textContent = t('promoBar');
+  document.getElementById('footerQuickLinksTitle').textContent = t('footerQuickLinks');
+  document.getElementById('footerContactTitle').textContent = t('footerContact');
+  document.getElementById('footerNewsletterTitle').textContent = t('footerNewsletter');
+  document.getElementById('footerAboutText').textContent = t('footerAbout');
+  document.getElementById('copyrightLine').textContent = t('copyrightText');
+  document.getElementById('cartTitleEl').textContent = t('cartTitle');
+  document.getElementById('sendOrderBtn').textContent = t('sendOrderWhatsapp');
+  document.getElementById('orderSummaryLabel').textContent = t('orderSummary');
+  const searchInput = document.getElementById('searchInput'); if (searchInput) searchInput.placeholder = t('searchPlaceholder');
+  const couponInput = document.getElementById('couponInput'); if (couponInput) couponInput.placeholder = t('couponPlaceholder');
+  const custName = document.getElementById('custName'); if (custName) custName.placeholder = t('fullNamePlaceholder');
+  const custPhone = document.getElementById('custPhone'); if (custPhone) custPhone.placeholder = t('phonePlaceholder');
+  const custAddress = document.getElementById('custAddress'); if (custAddress) custAddress.placeholder = t('addressPlaceholder');
+  const loginEmailEl = document.getElementById('loginEmail'); if (loginEmailEl) loginEmailEl.placeholder = t('emailInputPlaceholder');
+  const loginPasswordEl = document.getElementById('loginPassword'); if (loginPasswordEl) loginPasswordEl.placeholder = t('passwordPlaceholder');
+  const loginTitleEl = document.getElementById('loginTitle');
+  if (loginTitleEl && typeof authMode!=='undefined') loginTitleEl.textContent = authMode==='login'? t('loginTitleBack') : t('createAccountTitle');
+  const toggleAuthLinkEl = document.getElementById('toggleAuthLink');
+  if (toggleAuthLinkEl && typeof authMode!=='undefined') toggleAuthLinkEl.textContent = authMode==='login'? t('noAccount') : t('haveAccount');
+  const langLabel = document.getElementById('langLabel'); if (langLabel) langLabel.textContent = currentLang==='ar' ? 'EN' : 'AR';
+}
+function toggleLang(){
+  currentLang = currentLang==='ar' ? 'en' : 'ar';
+  localStorage.setItem('harf_lang', currentLang);
+  applyLangToDocument(); renderCartDrawer(); renderNavCategories(); showView(state.view, state.filters);
+}
+function toast(msg, duration=2800){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = "fixed bottom-24 right-6 sm:bottom-6 z-[60] card px-5 py-3 font-bold fade-in";
+  clearTimeout(el._hideTimer); el.classList.remove('hidden');
+  el._hideTimer = setTimeout(()=>{ el.classList.add('hidden'); }, duration);
+}
+function starsHtml(rating, sizeClass=''){
+  const r = Math.max(0, Math.min(5, Number(rating)||0));
+  const pct = Math.round((r/5)*1000)/10;
+  return `<span class="star star-rating ${sizeClass}" style="--star-pct:${pct}%">★★★★★</span>`;
+}
+function mainImageOf(p){ return p.editions?.[0]?.images?.[0] || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600'; }
+
+/* -------------------- غلاف الكتاب الموحّد -------------------- */
+function bookCover(src, opts={}){
+  const id = opts.id ? `id="${opts.id}"` : '';
+  const loading = opts.eager ? 'eager' : 'lazy';
+  const safeSrc = escapeHtml(src || 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600');
+  return `<div class="book-cover ${opts.wrapClass||''}">
+    <div class="img-skeleton absolute inset-0"></div>
+    <img ${id} loading="${loading}" src="${safeSrc}" style="opacity:0;transition:opacity .35s" onload="this.style.opacity=1;this.previousElementSibling.style.display='none'" onerror="this.style.opacity=1;this.previousElementSibling.style.display='none'">
+  </div>`;
+}
+
+/* -------------------- جلب البيانات -------------------- */
+function editionStock(v){ return parseInt(v?.stock)||0; }
+function productTotalStock(p){ return (p.editions||[]).reduce((s,v)=>s+editionStock(v),0); }
+function recomputeProductStock(p){ p.stock = productTotalStock(p); return p; }
+async function fetchProducts(){
+  if (DEMO_MODE) return DEMO_PRODUCTS.map(recomputeProductStock);
+  const { data, error } = await supa.from('books_view').select('*').order('created_at',{ascending:false});
+  if (error){ console.error(error); toast('خطأ في تحميل الكتب'); return []; }
+  return (data||[]).map(recomputeProductStock);
+}
+async function fetchCategories(){
+  if (DEMO_MODE) return DEMO_CATEGORIES;
+  const { data, error } = await supa.from('categories').select('*');
+  if (error){ console.error('fetchCategories error:', error); return DEMO_CATEGORIES; }
+  return data || [];
+}
+async function fetchCoupons(){
+  if (DEMO_MODE) return DEMO_COUPONS;
+  const { data } = await supa.from('coupons').select('*');
+  return data || [];
+}
+async function fetchSettings(){
+  if (DEMO_MODE) return DEMO_SETTINGS;
+  const { data } = await supa.from('settings').select('*').limit(1).single();
+  return data || DEMO_SETTINGS;
+}
+async function applySettingsToUI(){
+  state.settings = await fetchSettings();
+  document.querySelectorAll('#headerStoreName,#footerStoreName').forEach(el=>el.textContent = state.settings.store_name || 'دار الحرف');
+  document.getElementById('footerWhatsapp').textContent = 'واتساب: '+(state.settings.whatsapp||'');
+  document.getElementById('footerEmail').textContent = state.settings.email||'';
+  const logoImg = document.getElementById('headerLogoImg');
+  if (state.settings.logo_url){ logoImg.src = state.settings.logo_url; logoImg.classList.remove('hidden'); }
+  else { logoImg.classList.add('hidden'); }
+  const favicon = document.getElementById('faviconLink');
+  if (favicon && state.settings.logo_url) favicon.href = state.settings.logo_url;
+}
+function scopedProducts(){ return state.products.filter(p => productTotalStock(p) > 0); }
+function categoriesForGenre(genre){
+  return [...new Set(state.products.filter(p=>p.genre===genre && productTotalStock(p)>0 && (p.category||'').trim()).map(p=>p.category.trim()))];
+}
+function renderNavCategories(){
+  const wrapDesktop = document.getElementById('navCatsWrap');
+  const wrapMobile = document.getElementById('navCatsWrapMobile');
+  if (!wrapDesktop || !wrapMobile) return;
+  wrapDesktop.classList.remove('overflow-x-auto'); wrapDesktop.classList.add('overflow-visible');
+  const genreLinkFn = g => `showView('products',{genre:'${g.replace(/'/g,"\\'")}',cat:null,offers:false,search:''});return false`;
+  wrapDesktop.innerHTML = BOOK_GENRES.map(g=>{
+    const cats = categoriesForGenre(g);
+    if (!cats.length) return `<a href="#" onclick="${genreLinkFn(g)}" class="nav-link hover:opacity-60">${escapeHtml(g)}</a>`;
+    const catLinkFn = name => `showView('products',{genre:'${g.replace(/'/g,"\\'")}',cat:'${name.replace(/'/g,"\\'")}',offers:false,search:''});return false`;
+    return `<div class="relative group shrink-0">
+      <a href="#" onclick="${genreLinkFn(g)}" class="nav-link hover:opacity-60 flex items-center gap-1">${escapeHtml(g)}
+        <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </a>
+      <div class="absolute top-full right-0 pt-3 hidden group-hover:block z-50">
+        <div class="card py-2 min-w-[180px]">${cats.map(name=>`<a href="#" onclick="${catLinkFn(name)}" class="block px-4 py-2 text-sm hover:bg-black/5 whitespace-nowrap">${escapeHtml(name)}</a>`).join('')}</div>
+      </div>
+    </div>`;
+  }).join('');
+  wrapMobile.innerHTML = BOOK_GENRES.map(g=>{
+    const cats = categoriesForGenre(g);
+    const catLinkFn = name => `showView('products',{genre:'${g.replace(/'/g,"\\'")}',cat:'${name.replace(/'/g,"\\'")}',offers:false,search:''});return false`;
+    let html = `<a href="#" onclick="closeMobileNav();${genreLinkFn(g)}" class="block py-1">${escapeHtml(g)}</a>`;
+    if (cats.length) html += cats.map(name=>`<a href="#" onclick="closeMobileNav();${catLinkFn(name)}" class="block py-1 pr-4 text-sm text-[color:var(--ink-soft)]">${escapeHtml(name)}</a>`).join('');
+    return html;
+  }).join('');
+}
+function updateAdminNavVisibility(){
+  document.querySelectorAll('.admin-only').forEach(el=> el.style.display = state.isAdmin ? 'inline-block' : 'none');
+  updateProfileButton();
+}
+function updateProfileButton(){
+  const btn = document.getElementById('profileBtn');
+  const ordersBtn = document.getElementById('myOrdersBtn');
+  if (ordersBtn) ordersBtn.classList.toggle('hidden', !state.user);
+  if (!btn) return;
+  if (state.user){ btn.textContent = '👤'; btn.className = 'p-1.5 sm:p-2 rounded-full hover:bg-black/5 w-8 h-8 sm:w-9 sm:h-9 text-sm sm:text-base'; }
+  else {
+    btn.innerHTML = '<span class="sm:hidden">دخول</span><span class="hidden sm:inline">تسجيل الدخول</span>';
+    btn.className = 'px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full hover:bg-black/5 text-xs font-bold border whitespace-nowrap';
+    btn.style.borderColor = 'var(--line)';
+  }
+}
+
+/* -------------------- التوجيه بين الصفحات -------------------- */
+async function showView(name, params={}, pushHistory=true){
+  state.view = name;
+  if (name==='products'){ if (!('all' in params)) params={...params, all:false}; if (!('newOnly' in params)) params={...params, newOnly:false}; }
+  state.filters = {...state.filters, ...params};
+  const app = document.getElementById('app');
+  app.innerHTML = '<div class="py-24 text-center text-sm text-[color:var(--ink-soft)]">جارِ التحميل...</div>';
+  window.scrollTo({top:0, behavior:'smooth'});
+  if (pushHistory) history.pushState({view:name, filters:JSON.parse(JSON.stringify(state.filters))}, '', '#'+name);
+  if (!state.products.length) state.products = await fetchProducts();
+  if (!state.categories.length){ state.categories = await fetchCategories(); renderNavCategories(); }
+  if (!state.coupons.length) state.coupons = await fetchCoupons();
+
+  if (name==='home') app.innerHTML = renderHome();
+  else if (name==='products') app.innerHTML = renderProductsList();
+  else if (name==='product'){
+    app.innerHTML = renderProductDetail(params.id);
+    const _p = state.products.find(x=>x.id==params.id);
+    if (_p){ renderEditionThumbs(_p, 0); syncQtyDisplay(params.id); loadAndRenderReviews(params.id); }
+  }
+  else if (name==='wishlist') app.innerHTML = renderWishlist();
+  else if (name==='contact') app.innerHTML = renderContact();
+  else if (name==='account') app.innerHTML = renderAccount();
+  else if (name==='myorders'){ app.innerHTML = await renderMyOrders(); }
+  else if (name==='admin'){ app.innerHTML = await renderAdmin(); if (adminTab==='settings') renderPhoneRows(); }
+  else app.innerHTML = renderHome();
+}
+
+/* -------------------- الصفحة الرئيسية -------------------- */
+function renderHome(){
+  const sp = scopedProducts();
+  const newArrivals = sp.filter(p=>isProductNew(p)).slice(0,4);
+  const bestSellers = [...sp].filter(p=>(p.sold_count||0)>0).sort((a,b)=>(b.sold_count||0)-(a.sold_count||0)).slice(0,4);
+  const offers = sp.filter(p=>isOfferActive(p)).sort((a,b)=>b.discount_percent-a.discount_percent).slice(0,7);
+  const featured = sp.slice(0,4);
+  const genreTiles = BOOK_GENRES.map(g=>({g, cats:categoriesForGenre(g)})).filter(x=>x.cats.length || sp.some(p=>p.genre===x.g)).slice(0,7);
+
+  return `
+  <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center py-10 fade-in">
+    <div>
+      <h1 class="text-4xl sm:text-5xl font-extrabold leading-tight mb-4 serif">${t('heroTitle')}</h1>
+      <p class="text-[color:var(--ink-soft)] mb-6 leading-8">${t('heroSubtitle')}</p>
+      <div class="flex gap-3">
+        <button onclick="showView('products',{offers:false,search:'',genre:null,cat:null})" class="btn-dark px-7 py-3 font-bold">${t('shopNow')}</button>
+        <button onclick="showView('contact')" class="btn-outline px-7 py-3 font-bold">${t('learnMore')}</button>
+      </div>
+    </div>
+    <div class="relative rounded-2xl overflow-hidden h-72 sm:h-96" style="box-shadow:var(--shadow)">
+      <img src="${escapeHtml(state.settings.hero_image_url || 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=1000')}" class="w-full h-full object-cover">
+      <div class="absolute inset-0" style="background:linear-gradient(to top,rgba(34,29,22,.45),transparent)"></div>
+    </div>
+  </section>
+
+  ${offers.length? `<section class="py-6 shelf">
+    <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-extrabold serif">${t('exclusiveOffers')}</h2><a href="#" onclick="showView('products',{offers:true,search:'',genre:null,cat:null});return false" class="text-sm font-bold hover:underline">${t('viewAll')}</a></div>
+    <div class="relative">
+      <button onclick="scrollStrip('homeOffersStrip',1)" dir="ltr" class="cat-arrow cat-arrow-start">›</button>
+      <div id="homeOffersStrip" class="flex gap-4 overflow-x-auto scrollbar-none scroll-smooth" style="scroll-snap-type:x mandatory">
+        ${offers.map(p=>`<div class="shrink-0 w-[62%] sm:w-[24%]" style="scroll-snap-align:start">${offerCard(p)}</div>`).join('')}
+      </div>
+      <button onclick="scrollStrip('homeOffersStrip',-1)" dir="ltr" class="cat-arrow cat-arrow-end">‹</button>
+    </div>
+  </section>`:''}
+
+  ${genreTiles.length? `<section class="py-6 shelf">
+    <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-extrabold serif">${t('categoriesLabel')}</h2></div>
+    <div class="relative">
+      <button onclick="scrollStrip('homeCatsStrip',1)" dir="ltr" class="cat-arrow cat-arrow-start">›</button>
+      <div id="homeCatsStrip" class="flex gap-5 overflow-x-auto scrollbar-none scroll-smooth" style="scroll-snap-type:x mandatory">
+        ${genreTiles.map(x=>`<div class="shrink-0 w-[42%] sm:w-[20%]" style="scroll-snap-align:start">${genreTile(x.g)}</div>`).join('')}
+      </div>
+      <button onclick="scrollStrip('homeCatsStrip',-1)" dir="ltr" class="cat-arrow cat-arrow-end">‹</button>
+    </div>
+  </section>`:''}
+
+  ${newArrivals.length? `<section class="py-6">
+    <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-extrabold serif">${t('newArrivals')}</h2><a href="#" onclick="showView('products',{newOnly:true});return false" class="text-sm font-bold hover:underline">${t('viewAll')}</a></div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${newArrivals.map(p=>productCard(p)).join('')}</div>
+  </section>`:''}
+
+  <section class="py-6">
+    <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-extrabold serif">${t('featuredProducts')}</h2><a href="#" onclick="showView('products',{all:true});return false" class="text-sm font-bold hover:underline">${t('viewAll')}</a></div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${featured.map(p=>productCard(p)).join('')}</div>
+  </section>
+
+  ${bestSellers.length? `<section class="py-6">
+    <div class="flex justify-between items-center mb-4"><h2 class="text-2xl font-extrabold serif">${t('bestSellers')}</h2></div>
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${bestSellers.map(p=>productCard(p)).join('')}</div>
+  </section>`:''}
+
+  <section class="grid grid-cols-2 sm:grid-cols-2 gap-4 py-8 max-w-xl">
+    ${[[t('qualityBadge'),t('qualityDesc')],[t('supportBadge'),t('supportDesc')]].map(([a,b])=>
+      `<div class="card p-4 text-center"><div class="font-bold text-sm">${a}</div><div class="text-xs text-[color:var(--ink-soft)] mt-1">${b}</div></div>`
+    ).join('')}
+  </section>
+
+  <section class="card p-10 text-center my-10">
+    <h2 class="text-2xl font-extrabold mb-2 serif">${t('newsletterTitle')}</h2>
+    <p class="text-sm text-[color:var(--ink-soft)] mb-5">${t('newsletterDesc')}</p>
+    <div class="flex max-w-md mx-auto gap-2">
+      <input id="heroNewsletterEmail" placeholder="${t('emailPlaceholder')}" class="flex-1 px-4 py-3 text-sm">
+      <button onclick="subscribeNewsletter('heroNewsletterEmail')" class="btn-dark px-6 py-3 font-bold">${t('subscribe')}</button>
+    </div>
+  </section>`;
+}
+function scrollStrip(elId, dir){
+  const el = document.getElementById(elId); if (!el) return;
+  const amount = el.clientWidth*0.8;
+  const isRTL = document.documentElement.dir==='rtl';
+  el.scrollBy({ left: isRTL? -dir*amount : dir*amount, behavior:'smooth' });
+}
+function offerCard(p){
+  return `<div class="card p-3 relative overflow-hidden cursor-pointer prod-card" onclick="showView('product',{id:${p.id}})">
+    <div class="fold-badge"><span>${t('discountWord')} ${p.discount_percent}%</span></div>
+    ${bookCover(mainImageOf(p))}
+    <div class="font-bold text-sm mt-3 serif truncate">${escapeHtml(p.name)}</div>
+    <div class="text-xs text-[color:var(--ink-soft)] truncate">${escapeHtml(p.author||'')}</div>
+    <div class="flex items-center gap-2 mt-1">
+      ${p.old_price? `<span class="text-xs text-[color:var(--ink-soft)] line-through">${fmtPrice(p.old_price)}</span>`:''}
+      <span class="font-extrabold" style="color:var(--brick)">${fmtPrice(p.price)}</span>
+    </div>
+  </div>`;
+}
+function genreTile(genre){
+  const list = state.products.filter(p=>p.genre===genre);
+  const img = list.length ? mainImageOf(list[Math.floor(Math.random()*list.length)]) : 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=600';
+  return `<div class="overflow-hidden cursor-pointer prod-card" onclick="showView('products',{genre:'${genre.replace(/'/g,"\\'")}',cat:null,offers:false,search:''})">
+    <div class="relative overflow-hidden rounded-lg" style="background:var(--paper);aspect-ratio:3/4">
+      <div class="img-skeleton absolute inset-0"></div>
+      <img src="${escapeHtml(img)}" class="absolute inset-0 w-full h-full object-cover" loading="lazy" style="opacity:0;transition:opacity .35s" onload="this.style.opacity=1;this.previousElementSibling.style.display='none'">
+      <div class="absolute inset-x-0 bottom-0 h-2/5" style="background:linear-gradient(to top, rgba(34,29,22,.8), transparent)"></div>
+      <div class="absolute inset-x-0 bottom-0 py-3 flex items-center justify-center">
+        <span class="text-white font-bold text-sm serif px-1 text-center">${escapeHtml(genre)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+function editionMiniChips(p){
+  const editions = p.editions||[];
+  if (editions.length<2) return '';
+  return `<div class="flex flex-wrap gap-1 mt-2">${editions.slice(0,3).map(e=>`<span class="text-[10px] px-2 py-0.5 rounded-full border" style="border-color:var(--line);color:var(--ink-soft)">${escapeHtml(e.name)}</span>`).join('')}</div>`;
+}
+function starRatingHtml(p){
+  const rating = Number(p.rating)||0, count = Number(p.reviews_count)||0;
+  if (!count) return '';
+  return `<div class="flex items-center gap-1.5 mt-1.5">${starsHtml(rating,'text-xs')}<span class="text-[11px] text-[color:var(--ink-soft)]">(${count})</span></div>`;
+}
+function productCard(p){
+  const inWish = state.wishlist.includes(p.id);
+  const totalStock = productTotalStock(p);
+  return `<div class="prod-card overflow-hidden fade-in cursor-pointer h-full flex flex-col" onclick="showView('product',{id:${p.id}})">
+    <div class="relative">
+      ${bookCover(mainImageOf(p))}
+      ${isProductNew(p)? `<div class="fold-badge new-badge"><span>${t('newBadgeWord')||'جديد'}</span></div>` :
+        isOfferActive(p)? `<div class="fold-badge"><span>-${p.discount_percent}%</span></div>` : ''}
+      <button onclick="event.stopPropagation();toggleWishlist(${p.id})" class="absolute top-2 left-2 w-8 h-8 rounded-full bg-white/90 flex items-center justify-center text-sm z-10">${inWish?'❤️':'♡'}</button>
+      ${totalStock<=0? `<div class="absolute inset-0 bg-white/70 flex items-center justify-center z-10 font-extrabold text-sm" style="color:var(--danger)">${t('outOfStock')}</div>`:''}
+    </div>
+    <div class="pt-3 flex flex-col flex-1">
+      <div class="font-bold text-sm mb-0.5 truncate serif">${escapeHtml(p.name)}</div>
+      <div class="text-xs text-[color:var(--ink-soft)] truncate">${escapeHtml(p.author||'')}</div>
+      <div class="flex items-center gap-2 mt-auto pt-1">
+        ${p.old_price? `<span class="text-xs text-[color:var(--ink-soft)] line-through">${fmtPrice(p.old_price)}</span>`:''}
+        <span class="font-extrabold text-base" style="${p.old_price?'color:var(--brick)':''}">${fmtPrice(p.price)}</span>
+      </div>
+      ${starRatingHtml(p)}
+      ${editionMiniChips(p)}
+    </div>
+  </div>`;
+}
+
+/* -------------------- صفحة قائمة الكتب -------------------- */
+function representativeImage(list){ return list.length? mainImageOf(list[0]) : 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600'; }
+let productsPage = 1, _lastFilterSignature = null, desktopFilterOpen = true;
+const PRODUCTS_PAGE_SIZE = 12;
+function goToProductsPage(n){ productsPage = n; showView('products',{}, false); }
+function toggleDesktopFilter(open){ desktopFilterOpen = open; showView('products',{}, false); }
+function renderPagination(totalItems, currentPage){
+  const totalPages = Math.ceil(totalItems/PRODUCTS_PAGE_SIZE);
+  if (totalPages<=1) return '';
+  const range = [];
+  for (let i=1;i<=totalPages;i++){ if (i===1||i===totalPages||(i>=currentPage-1&&i<=currentPage+1)) range.push(i); }
+  let last=0, pagesHtml='';
+  range.forEach(p=>{
+    if (last && p-last>1) pagesHtml += `<span class="px-1 text-[color:var(--ink-soft)]">…</span>`;
+    pagesHtml += `<button onclick="goToProductsPage(${p})" class="w-9 h-9 rounded-lg text-sm font-bold ${p===currentPage?'btn-dark':'border'}" ${p===currentPage?'':'style="border-color:var(--line)"'}>${p}</button>`;
+    last = p;
+  });
+  return `<div class="flex items-center justify-center flex-wrap gap-2 mt-10">${pagesHtml}
+    ${currentPage<totalPages? `<button onclick="goToProductsPage(${currentPage+1})" dir="ltr" class="w-9 h-9 rounded-lg border flex items-center justify-center" style="border-color:var(--line)">›</button>`:''}</div>`;
+}
+function mobileFilterButtonAndDrawer(rawList){
+  return { button: `<button onclick="toggleMobileFilterDrawer()" class="md:hidden btn-outline px-4 py-2 text-xs font-bold flex items-center gap-1.5">🔽 ${t('filterWord')}</button>`,
+    drawer: `<div id="mobileFilterDrawer" class="hidden fixed inset-0 z-50">
+      <div class="absolute inset-0 bg-black/40" onclick="toggleMobileFilterDrawer()"></div>
+      <div class="absolute bottom-0 inset-x-0 rounded-t-3xl p-6 max-h-[80vh] overflow-y-auto" style="background:var(--card)">
+        <div class="flex justify-between items-center mb-5"><div class="font-extrabold text-sm">${t('filterWord')}</div><button onclick="toggleMobileFilterDrawer()" class="text-xl leading-none">✕</button></div>
+        ${filterSidebar(rawList)}
+        <button onclick="toggleMobileFilterDrawer()" class="btn-dark w-full py-3 font-bold mt-6">${t('viewAll')}</button>
+      </div></div>` };
+}
+function toggleMobileFilterDrawer(){ document.getElementById('mobileFilterDrawer')?.classList.toggle('hidden'); }
+function filterSidebar(fullList){
+  const f = state.filters;
+  const prices = fullList.map(p=>p.price).filter(n=>!isNaN(n));
+  const maxPriceAvail = prices.length? Math.ceil(Math.max(...prices)) : 50;
+  const currentMax = (f.priceMax!=null)? f.priceMax : maxPriceAvail;
+  const editionNames = [...new Set(fullList.flatMap(p=>(p.editions||[]).map(e=>(e.name||'').trim()).filter(Boolean)))];
+  const activeEditions = f.editions||[];
+  const hasActiveFilters = (f.priceMax!=null) || activeEditions.length;
+  return `<div class="space-y-6">
+    <div class="flex justify-between items-center">
+      <div class="font-extrabold text-sm tracking-wide">${t('filterWord')}</div>
+      ${hasActiveFilters? `<a href="#" onclick="clearProductFilters();return false" class="text-xs font-bold hover:underline text-[color:var(--ink-soft)]">${t('clearAllWord')}</a>`:''}
+    </div>
+    <div class="pt-4 border-t" style="border-color:var(--line)">
+      <div class="text-xs font-bold mb-3 text-[color:var(--ink-soft)] tracking-wide uppercase">${t('priceWord')}</div>
+      <input type="range" min="0" max="${maxPriceAvail}" value="${currentMax}" oninput="document.getElementById('priceMaxLabel').textContent='$'+this.value" onchange="setPriceFilter(this.value)" class="w-full" style="accent-color:var(--cloth)">
+      <div class="flex justify-between text-xs text-[color:var(--ink-soft)] mt-1"><span>$0</span><span id="priceMaxLabel">$${currentMax}</span></div>
+    </div>
+    ${editionNames.length? `<div class="pt-4 border-t" style="border-color:var(--line)">
+      <div class="text-xs font-bold mb-3 text-[color:var(--ink-soft)] tracking-wide uppercase">${t('editionsFilterLabel')}</div>
+      <div class="space-y-2">${editionNames.map(name=>`<label class="flex items-center gap-2 text-sm cursor-pointer"><input type="checkbox" ${activeEditions.includes(name)?'checked':''} onchange="toggleEditionFilter('${name.replace(/'/g,"\\'")}')"> ${escapeHtml(name)}</label>`).join('')}</div>
+    </div>`:''}
+  </div>`;
+}
+function setPriceFilter(v){ state.filters.priceMax = Number(v); showView('products',{}); }
+function toggleEditionFilter(name){
+  const arr = state.filters.editions||[];
+  state.filters.editions = arr.includes(name)? arr.filter(x=>x!==name) : [...arr,name];
+  showView('products',{});
+}
+function clearProductFilters(){ state.filters.priceMax=null; state.filters.editions=[]; showView('products',{}); }
+function applyProductFilters(list){
+  const f = state.filters;
+  if (f.priceMax!=null) list = list.filter(p=>p.price<=f.priceMax);
+  if (f.editions && f.editions.length) list = list.filter(p=>(p.editions||[]).some(e=>f.editions.includes((e.name||'').trim())));
+  return list;
+}
+function genreSwitcherBar(effectiveGenre){
+  return `<div class="flex gap-2 flex-wrap mb-4 overflow-x-auto no-scrollbar">
+    ${BOOK_GENRES.map(g=>`<button onclick="showView('products',{genre:'${g.replace(/'/g,"\\'")}',cat:null,offers:false,search:''})" class="px-4 py-2 rounded-full text-sm font-bold shrink-0 ${effectiveGenre===g?'tab-active':'btn-outline'}">${escapeHtml(g)}</button>`).join('')}
+  </div>`;
+}
+function renderProductsList(){
+  const f = state.filters;
+  if (f.all || f.newOnly){
+    const list = f.newOnly ? scopedProducts().filter(p=>isProductNew(p)) : scopedProducts();
+    return `<div class="py-8">
+      <h1 class="text-3xl font-extrabold mb-4 serif">${f.newOnly? t('newArrivals') : t('allProductsTitle')}</h1>
+      <div class="text-sm text-[color:var(--ink-soft)] mb-4">${list.length} ${t('productsWord')}</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${list.length? list.map(p=>productCard(p)).join('') : `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]">${t('noProductsFound')}</div>`}</div>
+    </div>`;
+  }
+  const effectiveGenre = f.genre;
+  const genreBar = genreSwitcherBar(effectiveGenre);
+
+  if (!effectiveGenre && !f.cat && !f.search && !f.offers){
+    const list = scopedProducts();
+    return `<div class="py-8">
+      ${genreBar}
+      <h1 class="text-3xl font-extrabold mb-4 serif">${t('allProductsTitle')}</h1>
+      <div class="text-sm text-[color:var(--ink-soft)] mb-4">${list.length} ${t('productsWord')}</div>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${list.length? list.map(p=>productCard(p)).join('') : `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]">${t('noProductsFound')}</div>`}</div>
+    </div>`;
+  }
+
+  if (effectiveGenre && !f.search && !f.offers){
+    const catNames = categoriesForGenre(effectiveGenre);
+    const isAllSelected = f.cat === '__ALL__' || !f.cat;
+    const catStrip = catNames.length? `<div class="flex gap-2 flex-wrap mb-6">
+      ${catNames.map(name=>{
+        const active = f.cat===name; const targetCat = active? '__ALL__' : name.replace(/'/g,"\\'");
+        return `<button onclick="showView('products',{genre:'${effectiveGenre.replace(/'/g,"\\'")}',cat:'${targetCat}',offers:false,search:''})" class="px-4 py-1.5 rounded-full text-xs font-bold ${active?'tab-active':'btn-outline'}">${escapeHtml(name)}</button>`;
+      }).join('')}</div>` : '';
+    const rawList = scopedProducts().filter(p => p.genre===effectiveGenre && (isAllSelected || (p.category||'').trim()===f.cat));
+    const list = applyProductFilters(rawList);
+    const mf = mobileFilterButtonAndDrawer(rawList);
+    const sig = JSON.stringify({g:effectiveGenre,c:f.cat,o:f.offers,s:f.search,pm:f.priceMax,ed:f.editions,srt:currentSortMode});
+    if (sig !== _lastFilterSignature){ productsPage=1; _lastFilterSignature=sig; }
+    const pagedList = list.slice((productsPage-1)*PRODUCTS_PAGE_SIZE, productsPage*PRODUCTS_PAGE_SIZE);
+    return `<div class="py-8">
+      ${genreBar}
+      <h1 class="text-3xl font-extrabold mb-2 serif">${escapeHtml(effectiveGenre)}${(f.cat && f.cat!=='__ALL__')? ' — '+escapeHtml(f.cat) : ''}</h1>
+      ${catStrip}
+      <div class="grid ${desktopFilterOpen?'md:grid-cols-[220px_1fr]':''} gap-8">
+        ${desktopFilterOpen? `<aside class="hidden md:block"><div class="flex justify-end mb-2"><button onclick="toggleDesktopFilter(false)" class="text-lg leading-none hover:opacity-60">✕</button></div>${filterSidebar(rawList)}</aside>`:''}
+        <div>
+          <div class="flex justify-between items-center mb-4">
+            <div class="flex items-center gap-3">
+              <div class="text-sm text-[color:var(--ink-soft)]">${list.length} ${t('productsWord')}</div>
+              ${mf.button}
+              ${!desktopFilterOpen? `<button onclick="toggleDesktopFilter(true)" class="hidden md:flex items-center gap-1.5 btn-outline px-4 py-2 text-xs font-bold">🔽 ${t('filterWord')}</button>`:''}
+            </div>
+            <select onchange="sortProducts(this.value)" class="px-3 py-2 text-sm">
+              <option value="default">${t('sortDefault')}</option><option value="price_asc">${t('priceLowHigh')}</option>
+              <option value="price_desc">${t('priceHighLow')}</option><option value="newest">${t('newest')}</option>
+            </select>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-5">${pagedList.length? pagedList.map(p=>productCard(p)).join('') : `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]">${t('noProductsFound')}</div>`}</div>
+          ${renderPagination(list.length, productsPage)}
+        </div>
+      </div>${mf.drawer}
+    </div>`;
+  }
+
+  let rawList = scopedProducts();
+  if (f.offers) rawList = rawList.filter(p=>isOfferActive(p));
+  if (f.search){
+    const q = f.search.trim().toLowerCase();
+    rawList = rawList.filter(p => p.name.includes(f.search) || (p.author||'').includes(f.search) || (p.description||'').includes(f.search) || (p.isbn||'').toLowerCase().includes(q));
+  }
+  const list = applyProductFilters(rawList);
+  const mf = mobileFilterButtonAndDrawer(rawList);
+  const sig = JSON.stringify({t:'search',o:f.offers,s:f.search,pm:f.priceMax,ed:f.editions,srt:currentSortMode});
+  if (sig !== _lastFilterSignature){ productsPage=1; _lastFilterSignature=sig; }
+  const pagedList = list.slice((productsPage-1)*PRODUCTS_PAGE_SIZE, productsPage*PRODUCTS_PAGE_SIZE);
+  return `<div class="py-8">
+    ${genreBar}
+    <h1 class="text-3xl font-extrabold mb-6 serif">${f.offers? t('exclusiveOffers') : t('products')}</h1>
+    <div class="grid ${desktopFilterOpen?'md:grid-cols-[220px_1fr]':''} gap-8">
+      ${desktopFilterOpen? `<aside class="hidden md:block"><div class="flex justify-end mb-2"><button onclick="toggleDesktopFilter(false)" class="text-lg leading-none hover:opacity-60">✕</button></div>${filterSidebar(rawList)}</aside>`:''}
+      <div>
+        <div class="flex justify-between items-center mb-4">
+          <div class="flex items-center gap-3">
+            <div class="text-sm text-[color:var(--ink-soft)]">${list.length} ${t('productsWord')}</div>${mf.button}
+            ${!desktopFilterOpen? `<button onclick="toggleDesktopFilter(true)" class="hidden md:flex items-center gap-1.5 btn-outline px-4 py-2 text-xs font-bold">🔽 ${t('filterWord')}</button>`:''}
+          </div>
+          <select onchange="sortProducts(this.value)" class="px-3 py-2 text-sm">
+            <option value="default">${t('sortDefault')}</option><option value="price_asc">${t('priceLowHigh')}</option>
+            <option value="price_desc">${t('priceHighLow')}</option><option value="newest">${t('newest')}</option>
+          </select>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-5">${pagedList.length? pagedList.map(p=>productCard(p)).join('') : (f.offers
+          ? `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]"><div class="font-bold mb-1">${t('offersEmptyTitle')}</div><div class="text-sm">${t('offersEmptyDesc')}</div></div>`
+          : `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]">${t('noProductsFound')}</div>`)}</div>
+        ${renderPagination(list.length, productsPage)}
+      </div>
+    </div>${mf.drawer}
+  </div>`;
+}
+let currentSortMode = 'default';
+function sortProducts(mode){
+  currentSortMode = mode;
+  if (mode==='price_asc') state.products.sort((a,b)=>a.price-b.price);
+  else if (mode==='price_desc') state.products.sort((a,b)=>b.price-a.price);
+  else if (mode==='newest') state.products.sort((a,b)=>(isProductNew(b)?1:0)-(isProductNew(a)?1:0));
+  showView('products',{});
+}
+let _searchDebounceTimer = null;
+function onSearchInput(v){
+  clearTimeout(_searchDebounceTimer);
+  _searchDebounceTimer = setTimeout(()=>{ state.filters.search = v; showView('products',{}); }, 300);
+}
+
+/* -------------------- صفحة تفاصيل الكتاب -------------------- */
+let selectedReviewRating = 0;
+async function loadAndRenderReviews(productId){
+  const container = document.getElementById('reviewsSection'); if (!container) return;
+  if (DEMO_MODE){ container.innerHTML = `<h2 class="text-2xl font-extrabold mb-5 serif">${t('reviewsLabel')}</h2><div class="text-sm text-[color:var(--ink-soft)]">${t('reviewsDemoNote')}</div>`; return; }
+  const { data: reviews, error } = await supa.from('reviews').select('*').eq('product_id', productId).order('created_at',{ascending:false});
+  if (error){ console.error('fetch reviews error:', error); container.innerHTML=''; return; }
+  const list = reviews || [];
+  const avg = list.length? (list.reduce((s,r)=>s+r.rating,0)/list.length) : 0;
+  const canReview = !!state.user && !list.some(r=>r.user_id===state.user.id);
+  container.innerHTML = `
+    <h2 class="text-2xl font-extrabold mb-2 serif">${t('reviewsLabel')}</h2>
+    ${list.length? `<div class="flex items-center gap-2 mb-6">${starsHtml(avg,'text-lg')}<span class="text-sm text-[color:var(--ink-soft)]">${avg.toFixed(1)} (${list.length} ${t('reviewsCountWord')})</span></div>` : `<div class="text-sm text-[color:var(--ink-soft)] mb-6">${t('noReviewsYet')}</div>`}
+    ${canReview? `<div class="card p-5 mb-6 max-w-lg">
+      <div class="font-bold text-sm mb-3">${t('writeReviewTitle')}</div>
+      <div id="reviewStarsInput" class="flex gap-1 text-2xl mb-3 cursor-pointer">${[1,2,3,4,5].map(n=>`<span onclick="selectReviewStar(${n})" data-star="${n}" class="star-input" style="color:var(--line)">★</span>`).join('')}</div>
+      <textarea id="reviewComment" placeholder="${t('reviewCommentPlaceholder')}" class="w-full px-3 py-2 text-sm mb-3"></textarea>
+      <button onclick="submitReview(${productId})" class="btn-dark px-6 py-2 text-sm font-bold">${t('submitReviewBtn')}</button>
+    </div>` : ''}
+    <div class="space-y-4 max-w-2xl">${list.map(r=>`
+      <div class="border-b pb-4" style="border-color:var(--line)">
+        <div class="flex items-center justify-between mb-1"><span class="font-bold text-sm">${escapeHtml(r.customer_name||'-')}</span>${starsHtml(r.rating,'text-sm')}</div>
+        <div class="text-xs text-[color:var(--ink-soft)] mb-1">${escapeHtml((r.created_at||'').slice(0,10))}</div>
+        ${r.comment? `<p class="text-sm">${escapeHtml(r.comment)}</p>`:''}
+      </div>`).join('')}</div>`;
+}
+function selectReviewStar(n){
+  selectedReviewRating = n;
+  document.querySelectorAll('#reviewStarsInput .star-input').forEach(el=>{ el.style.color = Number(el.dataset.star)<=n ? 'var(--brass)' : 'var(--line)'; });
+}
+async function submitReview(productId){
+  if (!state.user){ toast('يرجى تسجيل الدخول أولاً'); openLogin(); return; }
+  if (!selectedReviewRating){ toast('يرجى اختيار عدد النجوم أولاً'); return; }
+  const comment = document.getElementById('reviewComment').value.trim();
+  const { error } = await supa.from('reviews').insert({ product_id: productId, user_id: state.user.id,
+    customer_name: state.profile?.full_name || state.user.email, rating: selectedReviewRating, comment: comment || null });
+  if (error){ console.error('submitReview error:', error); toast('فشل إرسال التقييم'); return; }
+  const { data: allReviews } = await supa.from('reviews').select('rating').eq('product_id', productId);
+  if (allReviews && allReviews.length){
+    const avg = allReviews.reduce((s,r)=>s+r.rating,0)/allReviews.length;
+    const p = state.products.find(x=>x.id===productId);
+    if (p){ p.rating = Math.round(avg*10)/10; p.reviews_count = allReviews.length; }
+  }
+  selectedReviewRating = 0;
+  toast('✅ شكرًا لتقييمك!');
+  loadAndRenderReviews(productId);
+}
+function openImageZoom(){
+  const mainImg = document.getElementById('mainProdImg'); if (!mainImg || !mainImg.src) return;
+  document.getElementById('zoomedImg').src = mainImg.src;
+  const modal = document.getElementById('imageZoomModal'); modal.classList.remove('hidden'); modal.classList.add('flex');
+}
+function closeImageZoom(){ const modal = document.getElementById('imageZoomModal'); modal.classList.add('hidden'); modal.classList.remove('flex'); }
+let selectedEditionIdx=0, selectedImageIdx=0, selectedQty=1;
+function maxStockForSelection(p){ return editionStock(p.editions?.[selectedEditionIdx]); }
+function syncQtyDisplay(productId){
+  const p = state.products.find(x=>x.id===productId); if (!p) return;
+  const max = maxStockForSelection(p);
+  if (selectedQty > max) selectedQty = Math.max(1, max);
+  const el = document.getElementById('qtyVal'); if (el) el.textContent = selectedQty;
+}
+function incQty(productId){
+  const p = state.products.find(x=>x.id===productId); if (!p) return;
+  const max = maxStockForSelection(p);
+  if (selectedQty >= max){ toast(max<=0? t('soldOutSelection'):t('maxQtyReached')); return; }
+  selectedQty++; document.getElementById('qtyVal').textContent = selectedQty;
+}
+function decQty(){ selectedQty = Math.max(1, selectedQty-1); document.getElementById('qtyVal').textContent = selectedQty; }
+function editionChipsHtml(p, activeIdx){
+  return (p.editions||[]).map((e,i)=>{
+    const stock = editionStock(e), depleted = stock<=0;
+    return `<button onclick="${depleted?'':'selectEdition('+p.id+','+i+')'}" class="edition-chip ${i===activeIdx?'active':''} ${depleted?'depleted':''}">${escapeHtml(e.name)}</button>`;
+  }).join('');
+}
+function renderProductDetail(id){
+  const p = state.products.find(x=>x.id==id);
+  if (!p) return `<div class="py-20 text-center">الكتاب غير موجود</div>`;
+  selectedEditionIdx=0; selectedImageIdx=0; selectedQty=1;
+  const firstEdition = p.editions?.[0];
+  const firstImages = (firstEdition?.images?.length ? firstEdition.images : [mainImageOf(p)]);
+  const showArrows = firstImages.length>1;
+  const sameCategory = state.products.filter(x=>x.genre===p.genre && x.category===p.category && x.id!==p.id);
+  const related = sameCategory.length ? sameCategory.slice(0,4) : state.products.filter(x=>x.genre===p.genre && x.id!==p.id).slice(0,4);
+  const totalStockForMobileBar = productTotalStock(p);
+  return `
+  <div class="py-8 pb-32 md:pb-8">
+    <div class="text-sm text-[color:var(--ink-soft)] mb-6">${t('home')} / ${escapeHtml(p.genre)} / ${escapeHtml(p.category)} / ${escapeHtml(p.name)}</div>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+      <div>
+        <div class="md:flex md:justify-center">
+          <div class="relative w-full max-w-[360px] mx-auto md:mx-0" >
+            <div class="book-cover" style="aspect-ratio:2/3">
+              <img id="mainProdImg" src="${escapeHtml(mainImageOf(p))}" style="opacity:1" class="cursor-zoom-in" onclick="openImageZoom()">
+              <button id="prevImgBtn" type="button" dir="ltr" onclick="event.stopPropagation();prevImage(${id})" class="absolute top-1/2 -translate-y-1/2 left-3 w-9 h-9 rounded-full bg-white/40 hover:bg-white/70 backdrop-blur-sm shadow flex items-center justify-center text-lg z-10 transition-colors ${showArrows?'':'hidden'}" style="color:#111">‹</button>
+              <button id="nextImgBtn" type="button" dir="ltr" onclick="event.stopPropagation();nextImage(${id})" class="absolute top-1/2 -translate-y-1/2 right-3 w-9 h-9 rounded-full bg-white/40 hover:bg-white/70 backdrop-blur-sm shadow flex items-center justify-center text-lg z-10 transition-colors ${showArrows?'':'hidden'}" style="color:#111">›</button>
+            </div>
+          </div>
+        </div>
+        <div id="thumbStrip" class="flex gap-2 flex-wrap mt-3 md:justify-center"></div>
+      </div>
+      <div>
+        <h1 class="text-3xl font-extrabold mb-1 serif">${escapeHtml(p.name)}</h1>
+        <div class="text-sm text-[color:var(--ink-soft)] mb-4">${t('authorLabel')}: <span class="font-bold" style="color:var(--ink)">${escapeHtml(p.author||'—')}</span></div>
+        <div class="flex items-center gap-3 mb-5">
+          ${p.old_price? `<span class="text-[color:var(--ink-soft)] line-through">${fmtPrice(p.old_price)}</span><span class="badge" style="background:var(--brick);color:#fff">-${p.discount_percent}%</span>`:''}
+          <span class="text-2xl font-extrabold">${fmtPrice(p.price)}</span>
+        </div>
+        ${p.editions?.length? `<div class="mb-5"><div class="text-sm font-bold mb-2">${t('editionLabel')}</div><div class="flex gap-2 flex-wrap" id="editionChipsWrap">${editionChipsHtml(p,0)}</div></div>`:''}
+        <div class="flex items-center gap-3 mb-6">
+          <div class="flex items-center border rounded-full" style="border-color:var(--line)">
+            <button onclick="decQty()" class="w-9 h-9">-</button>
+            <span id="qtyVal" class="w-8 text-center font-bold">1</span>
+            <button onclick="incQty(${p.id})" class="w-9 h-9">+</button>
+          </div>
+          <button onclick="addToCartFromDetail(${p.id})" class="btn-dark flex-1 py-3 font-bold">${t('addToCart')}</button>
+          <button onclick="toggleWishlist(${p.id})" class="btn-outline w-12 h-12 rounded-full">${state.wishlist.includes(p.id)?'❤️':'♡'}</button>
+        </div>
+        <div class="grid grid-cols-2 gap-3 text-xs text-[color:var(--ink-soft)] mb-6">
+          <div class="card p-3">📘 ${t('publisherLabel')}: ${escapeHtml(p.publisher||'—')}</div>
+          <div class="card p-3">🌐 ${t('languageLabel')}: ${escapeHtml(p.language||'—')}</div>
+          <div class="card p-3">📄 ${t('pagesLabel')}: ${escapeHtml(String(p.pages||'—'))}</div>
+          <div class="card p-3">🔖 ${t('isbnLabel')}: ${escapeHtml(p.isbn||'—')}</div>
+        </div>
+        <div class="card p-5">
+          <div class="font-bold mb-2">${t('descriptionLabel')}</div>
+          <p class="text-sm leading-7 text-[color:var(--ink-soft)]">${escapeHtml(p.description||'')}</p>
+        </div>
+      </div>
+    </div>
+    <div id="reviewsSection" class="mt-14"><div class="text-sm text-[color:var(--ink-soft)]">${t('loadingReviews')}</div></div>
+    ${related.length? `<div class="mt-14"><h2 class="text-2xl font-extrabold mb-5 serif">${t('similarProducts')}</h2><div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${related.map(r=>productCard(r)).join('')}</div></div>`:''}
+  </div>
+  <div class="md:hidden fixed inset-x-0 z-40 flex items-center gap-3 px-4 py-3 border-t" style="bottom:calc(60px + env(safe-area-inset-bottom));background:var(--card);border-color:var(--line)">
+    <div class="flex-1 min-w-0"><div class="text-xs text-[color:var(--ink-soft)] truncate">${escapeHtml(p.name)}</div><div class="font-extrabold text-lg">${fmtPrice(p.price)}</div></div>
+    <button onclick="addToCartFromDetail(${p.id})" class="btn-dark px-6 py-3 font-bold shrink-0" ${totalStockForMobileBar<=0?'disabled style="opacity:.5"':''}>${totalStockForMobileBar<=0? t('outOfStock') : t('addToCart')}</button>
+  </div>`;
+}
+function renderEditionThumbs(p, activeIdx){
+  const wrap = document.getElementById('thumbStrip'); if (!wrap) return;
+  wrap.innerHTML = (p.editions||[]).map((e,i)=>{
+    const img = e.images?.[0] || mainImageOf(p);
+    const depleted = editionStock(e)<=0;
+    return `<div class="relative w-14 h-20 rounded-md overflow-hidden cursor-pointer border-2 ${depleted?'opacity-50':''}" style="border-color:${i===activeIdx?'var(--cloth)':'var(--line)'};background:var(--paper)" onclick="selectEdition(${p.id},${i})" title="${escapeHtml(e.name)}">
+      <img src="${escapeHtml(img)}" class="absolute inset-0 w-full h-full object-cover">
+    </div>`;
+  }).join('');
+}
+function preloadImages(urls){ (urls||[]).forEach(src=>{ if (src){ const img = new Image(); img.src = src; } }); }
+function updateMainImageFromState(p){
+  const edition = p.editions?.[selectedEditionIdx];
+  const images = (edition?.images?.length ? edition.images : [mainImageOf(p)]);
+  if (selectedImageIdx >= images.length) selectedImageIdx = 0;
+  if (selectedImageIdx < 0) selectedImageIdx = images.length-1;
+  const mainImg = document.getElementById('mainProdImg'); if (mainImg) mainImg.src = images[selectedImageIdx];
+  preloadImages(images);
+  const showArrows = images.length>1;
+  document.getElementById('prevImgBtn')?.classList.toggle('hidden', !showArrows);
+  document.getElementById('nextImgBtn')?.classList.toggle('hidden', !showArrows);
+}
+function nextImage(productId){ const p = state.products.find(x=>x.id==productId); if (!p) return; selectedImageIdx++; updateMainImageFromState(p); }
+function prevImage(productId){ const p = state.products.find(x=>x.id==productId); if (!p) return; selectedImageIdx--; updateMainImageFromState(p); }
+function selectEdition(productId, idx){
+  const p = state.products.find(x=>x.id==productId);
+  selectedEditionIdx = idx; selectedImageIdx = 0; selectedQty = 1;
+  updateMainImageFromState(p);
+  const chipsWrap = document.getElementById('editionChipsWrap'); if (chipsWrap) chipsWrap.innerHTML = editionChipsHtml(p, idx);
+  renderEditionThumbs(p, idx);
+  syncQtyDisplay(productId);
+}
+function addToCartFromDetail(id){
+  const p = state.products.find(x=>x.id===id);
+  const edition = p.editions?.[selectedEditionIdx];
+  const editionName = edition?.name || null;
+  if (edition && editionStock(edition)<=0){ toast(t('soldOutSelection')); return; }
+  addToCart(id, selectedQty, editionName);
+}
+
+/* -------------------- المفضلة / تواصل -------------------- */
+function renderWishlist(){
+  const items = state.products.filter(p=>state.wishlist.includes(p.id));
+  return `<div class="py-10"><h1 class="text-3xl font-extrabold mb-6 serif">${t('wishlistTitle')}</h1>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-5">${items.length? items.map(p=>productCard(p)).join(''): `<div class="col-span-full text-center py-16 text-[color:var(--ink-soft)]">${t('wishlistEmpty')}</div>`}</div></div>`;
+}
+function renderContact(){
+  const s = state.settings;
+  const phones = [s.whatsapp, ...(s.phones||[])].filter(Boolean);
+  const socials = [
+    [currentLang==='ar'?'فيسبوك':'Facebook', s.social_facebook, '📘'], [currentLang==='ar'?'إنستغرام':'Instagram', s.social_instagram, '📷'],
+    [currentLang==='ar'?'تيك توك':'TikTok', s.social_tiktok, '🎵'], [currentLang==='ar'?'X (تويتر)':'X (Twitter)', s.social_twitter, '🐦'],
+  ].filter(([,url])=>url);
+  return `<div class="py-14 max-w-lg mx-auto text-center">
+    <h1 class="text-3xl font-extrabold mb-3 serif">${t('contactTitle')}</h1>
+    <p class="text-[color:var(--ink-soft)] mb-8">${t('contactDesc')}</p>
+    ${(phones.length||socials.length||s.address)? `<div class="card p-6 sm:p-8 text-right space-y-4 mb-6">
+      ${phones.length? `<div><div class="font-bold text-sm mb-2">${t('contactNumbers')}</div><div class="space-y-1">${phones.map(p=>`<a href="tel:${escapeHtml(p.replace(/\s+/g,''))}" class="block text-sm hover:underline">📞 ${escapeHtml(p)}</a>`).join('')}</div></div>`:''}
+      ${s.address? `<div><div class="font-bold text-sm mb-2">${t('locationLabel')}</div><p class="text-sm text-[color:var(--ink-soft)] leading-7">📍 ${escapeHtml(s.address)}</p>
+        ${s.maps_link? `<a href="${escapeHtml(safeHref(s.maps_link))}" target="_blank" class="text-sm font-bold hover:underline">${t('openInMaps')}</a>`:''}</div>`:''}
+      ${socials.length? `<div><div class="font-bold text-sm mb-2">${t('followUs')}</div><div class="flex gap-3 justify-end flex-wrap">${socials.map(([name,url,icon])=>`<a href="${escapeHtml(safeHref(url))}" target="_blank" class="btn-outline px-3 py-2 text-xs font-bold">${icon} ${escapeHtml(name)}</a>`).join('')}</div></div>`:''}
+    </div>`:''}
+    <div class="card p-6 sm:p-8 text-right space-y-4">
+      <input placeholder="${t('yourName')}" class="w-full px-4 py-3 text-sm">
+      <input placeholder="${t('yourEmail')}" class="w-full px-4 py-3 text-sm">
+      <textarea placeholder="${t('yourMessage')}" rows="4" class="w-full px-4 py-3 text-sm"></textarea>
+      <button onclick="toast('تم إرسال رسالتك بنجاح ✅')" class="btn-dark w-full py-3 font-bold">${t('send')}</button>
+    </div>
+  </div>`;
+}
+
+/* -------------------- السلة -------------------- */
+function updateCart(){
+  try{ saveLocal(); }catch(e){ console.error(e); }
+  try{ updateCounts(); }catch(e){ console.error(e); }
+  try{ renderCartDrawer(); }catch(e){ console.error(e); }
+  if (state.user) saveServerCart().catch(e=>console.error(e));
+}
+async function fetchServerCart(){
+  if (DEMO_MODE || !state.user) return null;
+  const { data, error } = await supa.from('carts').select('items').eq('user_id', state.user.id).maybeSingle();
+  if (error){ console.error(error); return null; }
+  return data?.items || [];
+}
+async function saveServerCart(){
+  if (DEMO_MODE || !state.user) return;
+  const { error } = await supa.from('carts').upsert({ user_id: state.user.id, items: state.cart, updated_at: new Date().toISOString() });
+  if (error) console.error(error);
+}
+function mergeCartItems(a,b){
+  const merged = a.map(i=>({...i}));
+  (b||[]).forEach(item=>{
+    const existing = merged.find(m=>m.id===item.id && m.edition===item.edition);
+    if (existing) existing.qty += item.qty; else merged.push({...item});
+  });
+  return merged;
+}
+async function syncCartAfterLogin(){
+  if (DEMO_MODE || !state.user) return;
+  const serverCart = await fetchServerCart();
+  if (serverCart && serverCart.length) state.cart = mergeCartItems(serverCart, state.cart);
+  saveLocal(); updateCounts(); renderCartDrawer(); await saveServerCart();
+}
+function quickAddToCart(id){
+  const p = state.products.find(x=>x.id===id); if (!p) return;
+  const editions = p.editions||[];
+  if (!editions.length){ toast(t('outOfStock')); return; }
+  if (editions.length === 1){
+    if (editionStock(editions[0])<=0){ toast(t('outOfStock')); return; }
+    addToCart(id, 1, editions[0].name); return;
+  }
+  showView('product',{id});
+}
+function addToCart(id, qty=1, edition=null){
+  const existing = state.cart.find(i=>i.id===id && i.edition===edition);
+  const max = maxStockForCartItem({id, edition});
+  if (existing){ existing.qty = Math.min(existing.qty+qty, max>0? max : existing.qty+qty); }
+  else { state.cart.push({id, qty: max>0? Math.min(qty,max):qty, edition}); }
+  updateCart(); toast(t('addedToCartToast'));
+}
+function removeFromCart(idx){ if (idx<0||idx>=state.cart.length) return; state.cart.splice(idx,1); updateCart(); }
+function maxStockForCartItem(item){
+  const p = state.products.find(x=>x.id===item.id); if (!p) return 0;
+  const e = p.editions?.find(x=>x.name===item.edition); if (!e) return 0;
+  return editionStock(e);
+}
+function changeQty(idx, delta){
+  if (!state.cart[idx]) return;
+  const item = state.cart[idx];
+  if (delta>0){ const max = maxStockForCartItem(item); if (item.qty>=max){ toast(max<=0? t('soldOutSelection'):t('maxQtyReached')); return; } }
+  item.qty = Math.max(1, item.qty+delta); updateCart();
+}
+function currentShippingInfo(){
+  const mode = state.settings.shipping_mode || 'none';
+  if (mode==='flat') return { price:Number(state.settings.shipping_flat_price)||0 };
+  return { price:0 };
+}
+function cartTotals(){
+  let subtotal = state.cart.reduce((sum,i)=>{ const p = state.products.find(x=>x.id===i.id); return sum + (p? p.price*i.qty : 0); },0);
+  let discount = state.coupon? subtotal*(state.coupon.discount_percent/100) : 0;
+  const shipping = currentShippingInfo();
+  return { subtotal, discount, shipping: shipping.price, total: subtotal - discount + shipping.price };
+}
+function renderCartDrawer(){
+  const wrap = document.getElementById('cartItemsWrap'); if (!wrap) return;
+  const validCartItems = state.cart.filter(i=>state.products.some(p=>p.id===i.id));
+  if (validCartItems.length !== state.cart.length){ state.cart = validCartItems; saveLocal(); }
+  let cartHasBlockingIssue = false;
+  if (!state.cart.length){ wrap.innerHTML = `<div class="text-center text-[color:var(--ink-soft)] py-16">${t('cartEmpty')}</div>`; }
+  else {
+    wrap.innerHTML = state.cart.map((i,idx)=>{
+      const p = state.products.find(x=>x.id===i.id); if (!p) return '';
+      const edition = p.editions?.find(e=>e.name===i.edition) || p.editions?.[0];
+      const thumbSrc = escapeHtml(edition?.images?.[0] || mainImageOf(p));
+      const available = maxStockForCartItem(i);
+      let stockNote = '';
+      if (available<=0){ stockNote = `<div class="text-xs font-bold mt-1" style="color:var(--danger)">نفدت النسخ — يرجى إزالتها من السلة</div>`; cartHasBlockingIssue = true; }
+      else if (available < i.qty){ stockNote = `<div class="text-xs font-bold mt-1" style="color:var(--danger)">لم يتبقَ سوى ${available} فقط — يرجى تعديل الكمية</div>`; cartHasBlockingIssue = true; }
+      return `<div class="flex gap-3 items-center">
+        <div class="relative w-14 h-20 rounded-md overflow-hidden shrink-0" style="background:var(--paper)"><img src="${thumbSrc}" class="absolute inset-0 w-full h-full object-cover" loading="lazy"></div>
+        <div class="flex-1">
+          <div class="font-bold text-sm serif">${escapeHtml(p.name)}</div>
+          <div class="text-xs text-[color:var(--ink-soft)]">${i.edition?`${t('editionLabel')}: ${escapeHtml(i.edition)}`:''}</div>
+          <div class="flex items-center gap-2 mt-1">
+            <button onclick="changeQty(${idx},-1)" class="w-9 h-9 border rounded-full text-sm font-bold flex items-center justify-center" style="border-color:var(--line)">-</button>
+            <span class="text-xs font-bold w-5 text-center">${i.qty}</span>
+            <button onclick="changeQty(${idx},1)" class="w-9 h-9 border rounded-full text-sm font-bold flex items-center justify-center" style="border-color:var(--line)">+</button>
+          </div>${stockNote}
+        </div>
+        <div class="text-sm font-bold">${fmtPrice(p.price*i.qty)}</div>
+        <button onclick="removeFromCart(${idx})" class="text-[color:var(--danger)] w-9 h-9 flex items-center justify-center shrink-0 text-base">✕</button>
+      </div>`;
+    }).join('');
+  }
+  const totals = cartTotals();
+  document.getElementById('cartSubtotal').textContent = fmtPrice(totals.subtotal);
+  document.getElementById('cartTotal').textContent = fmtPrice(totals.total);
+  const discountRow = document.getElementById('cartDiscountRow'); discountRow.classList.toggle('hidden', totals.discount<=0);
+  if (totals.discount>0) document.getElementById('cartDiscount').textContent = '-'+fmtPrice(totals.discount);
+  const shippingRow = document.getElementById('cartShippingRow');
+  if ((state.settings.shipping_mode||'none')==='none' || !state.cart.length) shippingRow.classList.add('hidden');
+  else { shippingRow.classList.remove('hidden'); document.getElementById('cartShipping').textContent = totals.shipping>0? fmtPrice(totals.shipping):'مجاني'; }
+  state._cartHasBlockingStockIssue = cartHasBlockingIssue;
+}
+let _cachedSavedAddresses = [];
+function openCart(){
+  renderCartDrawer();
+  document.getElementById('cartOverlay').classList.remove('hidden');
+  document.getElementById('cartDrawer').style.transform='translateX(0)';
+  if (state.profile){
+    const nameInput = document.getElementById('custName'); const phoneInput = document.getElementById('custPhone');
+    if (nameInput && !nameInput.value) nameInput.value = state.profile.full_name || '';
+    if (phoneInput && !phoneInput.value) phoneInput.value = state.profile.phone || '';
+  }
+  loadSavedAddresses();
+}
+async function loadSavedAddresses(){
+  const select = document.getElementById('savedAddressSelect');
+  if (!select || !state.user || DEMO_MODE) return;
+  const { data, error } = await supa.from('customer_addresses').select('*').eq('user_id', state.user.id).order('is_default',{ascending:false});
+  if (error){ console.error(error); return; }
+  _cachedSavedAddresses = data || [];
+  if (!_cachedSavedAddresses.length){ select.classList.add('hidden'); return; }
+  select.innerHTML = `<option value="">📍 اختر من عناوينك المحفوظة...</option>` + _cachedSavedAddresses.map(a=>`<option value="${a.id}">${escapeHtml(a.label||a.address.slice(0,30))}</option>`).join('');
+  select.classList.remove('hidden');
+}
+function applySavedAddress(id){
+  if (!id) return;
+  const addr = _cachedSavedAddresses.find(a=>String(a.id)===String(id)); if (!addr) return;
+  document.getElementById('custAddress').value = addr.address;
+  if (addr.phone) document.getElementById('custPhone').value = addr.phone;
+}
+function closeCart(){ document.getElementById('cartOverlay').classList.add('hidden'); document.getElementById('cartDrawer').style.transform='translateX(-100%)'; }
+function applyCoupon(){
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  const found = state.coupons.find(c=>c.code.toUpperCase()===code && c.active);
+  const isExpired = found?.expires_at && new Date(found.expires_at) < new Date();
+  if (found && !isExpired){ state.coupon=found; toast(`تم تطبيق الكوبون: خصم ${found.discount_percent}%`); }
+  else { state.coupon=null; toast(isExpired? 'هذا الكوبون منتهي الصلاحية' : 'الكوبون غير صالح'); }
+  renderCartDrawer();
+}
+function toggleWishlist(id){
+  if (state.wishlist.includes(id)) state.wishlist = state.wishlist.filter(x=>x!==id); else state.wishlist.push(id);
+  saveLocal(); updateCounts();
+  document.querySelectorAll(`[onclick*="toggleWishlist(${id})"]`).forEach(btn=>{ btn.textContent = state.wishlist.includes(id) ? '❤️' : '♡'; });
+  if (state.view==='wishlist') showView('wishlist', state.filters);
+}
+function updateCounts(){
+  const cn = state.cart.reduce((s,i)=>s+i.qty,0), wn = state.wishlist.length;
+  document.querySelectorAll('.js-cart-count').forEach(cc=>{ cc.textContent=cn; cc.classList.toggle('hidden', cn===0); });
+  document.querySelectorAll('.js-wish-count').forEach(wc=>{ wc.textContent=wn; wc.classList.toggle('hidden', wn===0); });
+}
+
+/* -------------------- إتمام الطلب -------------------- */
+async function buildAndSaveOrder(){
+  if (!state.cart.length){ toast(t('cartEmpty')); return null; }
+  const name = document.getElementById('custName').value.trim();
+  const phone = document.getElementById('custPhone').value.trim();
+  const city = document.getElementById('custCity').value.trim();
+  const address = document.getElementById('custAddress').value.trim();
+  if (!name || !phone || !address){ toast('يرجى تعبئة الاسم ورقم الهاتف والعنوان'); return null; }
+  const totals = cartTotals();
+  const itemsDetailed = state.cart.map(i=>{
+    const p = state.products.find(x=>x.id===i.id);
+    return { id:i.id, name:p?.name, isbn:p?.isbn, edition:i.edition, qty:i.qty, price:p?.price };
+  });
+  let verifiedUserId = null;
+  if (!DEMO_MODE && state.user){
+    const { data:{ user: freshUser }, error: userErr } = await supa.auth.getUser();
+    if (userErr || !freshUser){ state.user=null; state.isAdmin=false; state.profile=null; updateAdminNavVisibility(); }
+    else verifiedUserId = freshUser.id;
+  }
+  const order = { user_id: verifiedUserId, customer_name:name, phone, address: (city? city+' — ':'')+address,
+    items: itemsDetailed, subtotal: totals.subtotal, discount: totals.discount, total: totals.total,
+    payment_method:'الدفع عند الاستلام', coupon_code: state.coupon?.code || null, status:'قيد المعالجة',
+    cancelled_by:null, stock_deducted:false };
+  if (DEMO_MODE){ order.id = DEMO_ORDERS.length+1; order.created_at = new Date().toISOString(); DEMO_ORDERS.push(order); }
+  else {
+    let { data, error } = await supa.from('orders').insert(order).select().single();
+    if (error && error.code==='23503'){ order.user_id=null; ({data,error} = await supa.from('orders').insert(order).select().single()); }
+    if (error){ console.error(error); toast(error.code==='P0001' && error.message ? error.message : 'فشل إنشاء الطلب، حاول لاحقاً'); return null; }
+    if (data) order.id = data.id;
+  }
+  return { order, itemsDetailed, totals, name, phone, address };
+}
+async function checkoutViaWhatsapp(){
+  if (!state.user){ closeCart(); toast('يرجى تسجيل الدخول أولاً لإتمام الطلب'); openLogin(); return; }
+  const result = await buildAndSaveOrder(); if (!result) return;
+  const { order, itemsDetailed, totals, name, phone, address } = result;
+  const saveAddressChecked = document.getElementById('saveAddressCheckbox')?.checked;
+  if (saveAddressChecked && address && !DEMO_MODE){
+    const alreadySaved = _cachedSavedAddresses.some(a=>a.address.trim()===address.trim());
+    if (!alreadySaved) await supa.from('customer_addresses').insert({ user_id: state.user.id, address, phone, is_default:_cachedSavedAddresses.length===0 });
+  }
+  let lines = itemsDetailed.map((i,idx)=>`${idx+1}. ${i.name}\nISBN: ${i.isbn||'-'}\n${t('editionLabel')}: ${i.edition||'-'}\nالكمية: ${i.qty}\nالسعر: ${fmtPrice(i.price)}`).join('\n\n');
+  let msg = `📚 طلب جديد من ${state.settings.store_name||'دار الحرف'}\n\nرقم الطلب: #${order.order_number||order.id}\n\n${lines}\n\n`;
+  if (totals.discount>0) msg += `الخصم: -${fmtPrice(totals.discount)}\n`;
+  if (totals.shipping>0) msg += `التوصيل: ${fmtPrice(totals.shipping)}\n`;
+  msg += `الإجمالي: ${fmtPrice(totals.total)}\nطريقة الدفع: عند الاستلام 💵\n\nاسم العميل: ${name}\nالهاتف: ${phone}\nالعنوان: ${address}`;
+  const phoneClean = (state.settings.whatsapp||'').replace(/\D/g,'');
+  window.open(`https://wa.me/${phoneClean}?text=${encodeURIComponent(msg)}`,'_blank');
+  state.cart=[]; state.coupon=null; updateCart(); closeCart();
+  toast('تم إرسال طلبك بنجاح ✅');
+}
+
+/* -------------------- تسجيل الدخول -------------------- */
+let authMode = 'login';
+function openLogin(){ document.getElementById('loginModal').classList.remove('hidden'); document.getElementById('loginModal').classList.add('flex'); }
+function closeLogin(){ document.getElementById('loginModal').classList.add('hidden'); document.getElementById('loginModal').classList.remove('flex'); }
+function toggleAuthMode(){
+  authMode = authMode==='login'?'signup':'login';
+  document.getElementById('loginTitle').textContent = authMode==='login'? t('loginTitleBack') : t('createAccountTitle');
+  document.getElementById('toggleAuthLink').textContent = authMode==='login'? t('noAccount') : t('haveAccount');
+  document.getElementById('loginFullName').classList.toggle('hidden', authMode==='login');
+}
+async function loginWithEmail(){
+  const fullName = document.getElementById('loginFullName').value.trim();
+  const email = document.getElementById('loginEmail').value.trim();
+  const password = document.getElementById('loginPassword').value;
+  const errBox = document.getElementById('loginError'); errBox.classList.add('hidden');
+  if (!email || !password){ errBox.textContent='يرجى تعبئة كل الحقول'; errBox.classList.remove('hidden'); return; }
+  if (authMode==='signup' && !fullName){ errBox.textContent='يرجى إدخال اسمك الكامل'; errBox.classList.remove('hidden'); return; }
+  if (authMode==='signup' && password.length<6){ errBox.textContent='كلمة المرور لازم تكون 6 أحرف على الأقل'; errBox.classList.remove('hidden'); return; }
+  if (DEMO_MODE){
+    state.user = { id:'demo-user', email }; state.profile = { full_name: fullName||email, phone:'' };
+    closeLogin(); toast('تم تسجيل الدخول (وضع تجريبي)'); await checkAdminStatus(); updateAdminNavVisibility(); return;
+  }
+  if (authMode==='login'){
+    const res = await supa.auth.signInWithPassword({ email, password });
+    if (res.error){ errBox.textContent = res.error.message; errBox.classList.remove('hidden'); return; }
+    state.user = res.data.user; closeLogin(); toast('تم تسجيل الدخول بنجاح');
+    await checkAdminStatus(); updateAdminNavVisibility(); await syncCartAfterLogin(); return;
+  }
+  const res = await supa.auth.signUp({ email, password, options:{ data:{ full_name: fullName } } });
+  if (res.error){ errBox.textContent = res.error.message; errBox.classList.remove('hidden'); return; }
+  state.user = res.data.user; closeLogin();
+  toast(res.data.session? 'تم إنشاء الحساب بنجاح ✅' : 'تم إنشاء الحساب — تحقق من بريدك للتأكيد ✅');
+  await checkAdminStatus(); updateAdminNavVisibility();
+}
+function onProfileClick(){ if (state.user) showView('account'); else openLogin(); }
+async function checkAdminStatus(){
+  if (!state.user){ state.isAdmin=false; state.profile=null; return; }
+  if (DEMO_MODE){ state.isAdmin = true; state.profile = state.profile || {full_name:'', phone:''}; return; }
+  const { data, error } = await supa.from('profiles').select('is_admin, full_name, phone').eq('id', state.user.id).maybeSingle();
+  if (error) console.error(error);
+  if (!data){
+    const { error: insErr } = await supa.from('profiles').insert({ id: state.user.id, full_name: state.user.email, is_admin:false });
+    if (insErr) console.error(insErr);
+    state.isAdmin=false; state.profile={full_name:'',phone:''}; return;
+  }
+  state.isAdmin = !!data.is_admin; state.profile = data;
+}
+
+/* -------------------- حساب المستخدم -------------------- */
+function renderAccount(){
+  const p = state.profile || {};
+  return `<div class="py-14 max-w-md mx-auto">
+    <h1 class="text-2xl font-extrabold mb-6 text-center serif">إعدادات الحساب</h1>
+    <div class="card p-6 sm:p-8 space-y-4 text-right">
+      <div class="text-sm text-[color:var(--ink-soft)]">البريد الإلكتروني</div>
+      <input value="${escapeHtml(state.user.email||'')}" disabled class="w-full px-4 py-3 text-sm opacity-60">
+      <div class="text-sm text-[color:var(--ink-soft)]">الاسم الكامل</div>
+      <input id="accName" value="${escapeHtml(p.full_name||'')}" class="w-full px-4 py-3 text-sm">
+      <div class="text-sm text-[color:var(--ink-soft)]">رقم الهاتف</div>
+      <input id="accPhone" value="${escapeHtml(p.phone||'')}" class="w-full px-4 py-3 text-sm">
+      <button onclick="saveAccount()" class="btn-dark w-full py-3 font-bold">حفظ التغييرات</button>
+      <button onclick="showView('myorders')" class="btn-outline w-full py-3 font-bold">📦 طلباتي</button>
+      ${state.isAdmin? `<button onclick="adminTab='dashboard';showView('admin')" class="btn-outline w-full py-3 font-bold" style="border-color:var(--brick);color:var(--brick)">${t('goToAdminPanel')}</button>`:''}
+      <button onclick="logout()" class="w-full py-3 font-bold rounded-2xl" style="background:rgba(154,57,44,.1);color:var(--danger)">تسجيل الخروج</button>
+    </div>
+  </div>`;
+}
+async function fetchMyOrders(){
+  if (!state.user) return [];
+  if (DEMO_MODE) return DEMO_ORDERS.filter(o=>o.user_id===state.user.id).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const { data, error } = await supa.from('orders').select('*').eq('user_id', state.user.id).order('created_at',{ascending:false});
+  if (error){ console.error(error); return []; }
+  return data || [];
+}
+function orderStatusBadgeColor(status){
+  if (status==='ملغي'||status==='مرفوض') return 'var(--danger)';
+  if (status==='تم التسليم') return 'var(--brass)';
+  return 'var(--ink-soft)';
+}
+async function renderMyOrders(){
+  if (!state.user) return `<div class="py-20 text-center text-[color:var(--ink-soft)]">يرجى تسجيل الدخول لعرض طلباتك</div>`;
+  const list = await fetchMyOrders();
+  return `<div class="py-14 max-w-lg mx-auto">
+    <h1 class="text-2xl font-extrabold mb-6 text-center serif">📦 طلباتي</h1>
+    <div class="space-y-3">${list.length? list.map(o=>`
+      <div class="card p-5">
+        <div class="flex justify-between items-center mb-2"><div class="font-extrabold text-sm">طلب #${escapeHtml(o.order_number||o.id)}</div><span class="text-xs font-bold" style="color:${orderStatusBadgeColor(o.status)}">${escapeHtml(o.status||'-')}</span></div>
+        <div class="text-sm space-y-1 mb-2 text-[color:var(--ink-soft)]">${(o.items||[]).map(i=>`<div>• ${escapeHtml(i.name)} — الكمية: ${i.qty}</div>`).join('')}</div>
+        <div class="font-bold text-sm mb-2">الإجمالي: ${fmtPrice(o.total||0)}</div>
+        <div class="text-xs text-[color:var(--ink-soft)] mb-3">${escapeHtml((o.created_at||'').slice(0,16).replace('T',' '))}</div>
+        ${o.status==='قيد المعالجة'? `<button onclick="cancelOrderByCustomer(${o.id})" class="w-full py-2 text-sm font-bold rounded-2xl" style="background:rgba(154,57,44,.1);color:var(--danger)">إلغاء الطلب</button>`:''}
+      </div>`).join('') : `<div class="card p-8 text-center text-[color:var(--ink-soft)]">لا توجد طلبات بعد</div>`}
+    </div>
+  </div>`;
+}
+async function cancelOrderByCustomer(id){
+  if (!confirm('هل أنت متأكد من إلغاء هذا الطلب؟')) return;
+  const now = new Date().toISOString(); let order;
+  if (DEMO_MODE){
+    order = DEMO_ORDERS.find(x=>x.id===id);
+    if (!order || order.status!=='قيد المعالجة'){ toast('لا يمكن إلغاء هذا الطلب'); return; }
+    order.status='ملغي'; order.cancelled_by='customer'; order.status_updated_at=now;
+  } else {
+    const { data, error: fetchErr } = await supa.from('orders').select('*').eq('id', id).eq('user_id', state.user.id).single();
+    if (fetchErr || !data){ toast('تعذر العثور على الطلب'); return; }
+    if (data.status!=='قيد المعالجة'){ toast('لا يمكن إلغاء هذا الطلب في حالته الحالية'); return; }
+    order = data;
+    const { error } = await supa.from('orders').update({status:'ملغي',cancelled_by:'customer',status_updated_at:now}).eq('id', id).eq('user_id', state.user.id);
+    if (error){ console.error(error); toast('فشل إلغاء الطلب'); return; }
+  }
+  const phoneClean = (state.settings.whatsapp||'').replace(/\D/g,'');
+  const msg = `❌ إلغاء طلب\n\nطلب رقم #${order.order_number||order.id}\nالعميل: ${order.customer_name||''}\nالهاتف: ${order.phone||''}\n\nتم إلغاء هذا الطلب من قبل العميل.`;
+  window.open(`https://wa.me/${phoneClean}?text=${encodeURIComponent(msg)}`,'_blank');
+  toast('تم إلغاء الطلب'); showView('myorders');
+}
+async function saveAccount(){
+  const full_name = document.getElementById('accName').value.trim();
+  const phone = document.getElementById('accPhone').value.trim();
+  if (DEMO_MODE){ state.profile = {...state.profile, full_name, phone}; }
+  else {
+    const { error } = await supa.from('profiles').update({ full_name, phone }).eq('id', state.user.id);
+    if (error){ console.error(error); toast('فشل حفظ التغييرات'); return; }
+    state.profile = {...state.profile, full_name, phone};
+  }
+  toast('تم حفظ بيانات حسابك ✅');
+}
+async function logout(){
+  if (!DEMO_MODE) await supa.auth.signOut();
+  state.user=null; state.isAdmin=false; state.profile=null;
+  updateAdminNavVisibility(); toast('تم تسجيل الخروج'); showView('home');
+}
+
+/* -------------------- لوحة الإدارة -------------------- */
+function renderAdminGate(){
+  if (!state.user) return `<div class="py-20 max-w-sm mx-auto text-center">
+      <h1 class="text-2xl font-extrabold mb-2 serif">${t('adminPanelTitle')}</h1>
+      <p class="text-sm text-[color:var(--ink-soft)] mb-6">${t('adminLoginRequired')}</p>
+      <button onclick="openLogin()" class="btn-dark px-8 py-3 font-bold">${t('loginTitleBack')}</button></div>`;
+  return `<div class="py-20 max-w-sm mx-auto text-center">
+    <h1 class="text-2xl font-extrabold mb-2 serif">${t('notAuthorizedTitle')}</h1>
+    <p class="text-sm text-[color:var(--ink-soft)] mb-6">${t('notAuthorizedDesc')} (${escapeHtml(state.user.email||'')})</p>
+    <button onclick="logout()" class="btn-outline px-8 py-3 font-bold">${t('logoutTryAnother')}</button></div>`;
+}
+let adminTab = 'dashboard';
+async function renderAdmin(){
+  if (!state.user || !state.isAdmin) return renderAdminGate();
+  const orders = DEMO_MODE? DEMO_ORDERS : (await supa.from('orders').select('*').order('created_at',{ascending:false})).data || [];
+  const products = state.products;
+  const totalRevenue = orders.reduce((s,o)=>s+(o.total||0),0);
+  const tabs = [['dashboard',t('adminDashboard')],['products',t('adminProducts')],['categories',t('adminCategories')],['orders',t('adminOrders')],['coupons',t('adminCoupons')],['settings',t('adminSettings')]];
+  let content = '';
+  if (adminTab==='dashboard'){
+    const lowStockProducts = products.filter(p=>{ const s=productTotalStock(p); return s>0 && s<=5; });
+    content = `
+    <div class="grid sm:grid-cols-3 gap-4 mb-6">
+      <div class="card p-5"><div class="text-xs text-[color:var(--ink-soft)]">${t('totalSales')}</div><div class="text-2xl font-extrabold mt-1">${fmtPrice(totalRevenue)}</div></div>
+      <div class="card p-5"><div class="text-xs text-[color:var(--ink-soft)]">${t('totalOrders')}</div><div class="text-2xl font-extrabold mt-1">${orders.length}</div></div>
+      <div class="card p-5"><div class="text-xs text-[color:var(--ink-soft)]">${t('totalProducts')}</div><div class="text-2xl font-extrabold mt-1">${products.length}</div></div>
+    </div>
+    ${lowStockProducts.length? `<div class="card p-5 mb-6" style="border-color:var(--danger)">
+      <div class="font-bold mb-3" style="color:var(--danger)">⚠️ نسخ على وشك النفاد (${lowStockProducts.length})</div>
+      <div class="space-y-2">${lowStockProducts.slice(0,8).map(p=>`<div class="flex items-center gap-3 py-2 border-b" style="border-color:var(--line)">
+        <div class="w-9 h-13" style="width:36px;height:52px"><div class="book-cover"><img src="${escapeHtml(mainImageOf(p))}"></div></div>
+        <div class="flex-1 text-sm font-bold truncate">${escapeHtml(p.name)}</div>
+        <div class="text-sm font-bold shrink-0" style="color:var(--danger)">${productTotalStock(p)} ${t('pieceWord')}</div>
+      </div>`).join('')}</div></div>`:''}
+    <div class="card p-5"><div class="font-bold mb-3">${t('recentOrders')}</div>
+      ${orders.slice(0,5).map(o=>`<div class="flex justify-between text-sm py-2 border-b" style="border-color:var(--line)"><span>#${escapeHtml(o.order_number||o.id)} — ${escapeHtml(o.customer_name||'-')}</span><span>${fmtPrice(o.total||0)}</span><span>${escapeHtml(o.status||'-')}</span></div>`).join('') || `<div class="text-sm text-[color:var(--ink-soft)]">${t('noOrdersYet')}</div>`}
+    </div>`;
+  } else if (adminTab==='products'){
+    content = `
+    <div class="flex justify-between items-center mb-4 gap-2 flex-wrap">
+      <div class="font-bold">${t('manageProducts')}</div>
+      <button onclick="openProductForm()" class="btn-dark px-5 py-2 text-sm font-bold">${t('addProduct')}</button>
+    </div>
+    <div class="hidden sm:block card overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead><tr class="border-b" style="border-color:var(--line)"><th class="p-3">${t('productCol')}</th><th class="p-3">${t('genreCol')}</th><th class="p-3">${t('categoryCol')}</th><th class="p-3">${t('priceCol')}</th><th class="p-3">${t('stockCol')}</th><th class="p-3">${t('actionsCol')}</th></tr></thead>
+        <tbody>${products.map(p=>`<tr class="border-b" style="border-color:var(--line)">
+          <td class="p-3 flex items-center gap-2"><div style="width:28px;height:40px"><div class="book-cover"><img src="${escapeHtml(mainImageOf(p))}"></div></div>${escapeHtml(p.name)}</td>
+          <td class="p-3">${escapeHtml(p.genre||'-')}</td><td class="p-3">${escapeHtml(p.category||'')}</td><td class="p-3">${fmtPrice(p.price)}</td><td class="p-3">${productTotalStock(p)}</td>
+          <td class="p-3 flex gap-2"><button onclick="openProductForm(${p.id})">✏️</button><button onclick="deleteProduct(${p.id})">🗑️</button></td>
+        </tr>`).join('')}</tbody>
+      </table>
+    </div>
+    <div class="sm:hidden space-y-3">
+      ${products.length? products.map(p=>`<div class="card p-4 flex items-center gap-3">
+        <div style="width:44px;height:64px"><div class="book-cover"><img src="${escapeHtml(mainImageOf(p))}"></div></div>
+        <div class="flex-1 min-w-0"><div class="font-bold text-sm truncate">${escapeHtml(p.name)}</div><div class="text-xs text-[color:var(--ink-soft)] truncate">${escapeHtml(p.genre||'-')} — ${escapeHtml(p.category||'')}</div><div class="text-xs text-[color:var(--ink-soft)]">${fmtPrice(p.price)} · نسخ: ${productTotalStock(p)}</div></div>
+        <div class="flex flex-col gap-2 shrink-0"><button onclick="openProductForm(${p.id})" class="btn-outline px-3 py-1.5 text-xs font-bold">✏️ تعديل</button><button onclick="deleteProduct(${p.id})" class="px-3 py-1.5 text-xs font-bold" style="color:var(--danger)">🗑️ حذف</button></div>
+      </div>`).join('') : `<div class="card p-6 text-center text-[color:var(--ink-soft)]">${t('noProductsYet')}</div>`}
+    </div>
+    <div id="productFormWrap"></div>`;
+  } else if (adminTab==='categories'){
+    content = `
+    <div class="font-bold mb-4">${t('manageCategories')}</div>
+    <div class="card p-5 max-w-lg">
+      <div class="grid grid-cols-1 sm:grid-cols-[1fr_150px_auto] gap-2 mb-4">
+        <input id="newCategoryInput" placeholder="اسم تصنيف جديد (مثال: روايات بوليسية)" class="px-3 py-2 text-sm">
+        <select id="newCategoryGenre" class="px-3 py-2 text-sm">${BOOK_GENRES.map(g=>`<option>${escapeHtml(g)}</option>`).join('')}</select>
+        <button onclick="addCategory()" class="btn-dark px-5 py-2 text-sm font-bold">إضافة</button>
+      </div>
+      <div class="space-y-4">${BOOK_GENRES.map(g=>`<div>
+        <div class="text-xs font-bold text-[color:var(--ink-soft)] mb-1">${escapeHtml(g)}</div>
+        ${state.categories.filter(c=>c.genre===g).map(c=>`<div class="flex justify-between items-center gap-3 border-b py-2 text-sm" style="border-color:var(--line)">
+          <span class="flex-1 truncate">${escapeHtml(c.name)}</span>
+          <button onclick="deleteCategory('${c.name.replace(/'/g,"\\'")}','${g.replace(/'/g,"\\'")}')" class="text-[color:var(--danger)] shrink-0">حذف</button>
+        </div>`).join('') || `<div class="text-xs text-[color:var(--ink-soft)] py-1">${t('noCategoriesYet')}</div>`}
+      </div>`).join('')}</div>
+    </div>`;
+  } else if (adminTab==='orders'){
+    content = `
+    <div class="font-bold mb-2">${t('manageOrders')}</div>
+    <input id="adminOrderSearch" oninput="filterAdminOrders(this.value)" placeholder="${t('searchByOrderNumber')}" class="w-full px-4 py-2.5 text-sm mb-4">
+    <div class="space-y-4" id="adminOrdersList">
+      ${orders.length? orders.map(o=>{
+        const locked = o.status==='ملغي' && o.cancelled_by==='customer';
+        return `<div class="card p-5 admin-order-card" data-order-number="${escapeHtml(String(o.order_number||o.id))}">
+        <div class="flex flex-wrap justify-between gap-2 mb-3">
+          <div class="font-extrabold">طلب #${escapeHtml(o.order_number||o.id)}</div>
+          ${locked? `<span class="text-xs px-3 py-1 font-bold" style="color:var(--danger)">${t('cancelledByCustomerLocked')||'ملغي من قبل الزبون 🔒'}</span>`
+            : `<select onchange="updateOrderStatus(${o.id}, this.value)" class="text-xs px-3 py-1">${['قيد المعالجة','تم الشحن','تم التسليم','مرفوض','ملغي'].map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}</select>`}
+        </div>
+        <div class="grid sm:grid-cols-3 gap-2 text-sm mb-3 text-[color:var(--ink-soft)]">
+          <div>👤 ${escapeHtml(o.customer_name||'-')}</div><div>📞 ${escapeHtml(o.phone||'-')}</div><div>📍 ${escapeHtml(o.address||'-')}</div>
+        </div>
+        <div class="text-sm space-y-1 mb-2">${(o.items||[]).map(i=>`<div>• ${escapeHtml(i.name)} — ${t('editionLabel')}: ${escapeHtml(i.edition||'-')} — الكمية: ${i.qty}</div>`).join('')}</div>
+        <div class="font-bold text-sm">الإجمالي: ${fmtPrice(o.total||0)} ${o.coupon_code?`(كوبون: ${escapeHtml(o.coupon_code)})`:''}</div>
+      </div>`; }).join('') : `<div class="card p-8 text-center text-[color:var(--ink-soft)]">${t('noOrdersYet')}</div>`}
+    </div>`;
+  } else if (adminTab==='coupons'){
+    content = `
+    <div class="font-bold mb-4">${t('manageCoupons')}</div>
+    <div class="card p-5 max-w-lg mb-4">
+      <div class="grid grid-cols-2 gap-2 mb-3">
+        <input id="newCouponCode" placeholder="${t('couponCodePlaceholder')}" class="px-3 py-2 text-sm">
+        <input id="newCouponPercent" type="number" placeholder="${t('discountPercentPlaceholder')}" class="px-3 py-2 text-sm">
+      </div>
+      <label class="text-xs text-[color:var(--ink-soft)] block mb-1">تاريخ انتهاء (اختياري)</label>
+      <input id="newCouponExpiry" type="date" class="px-3 py-2 text-sm w-full mb-3">
+      <button onclick="addCoupon()" class="btn-dark w-full py-2 text-sm font-bold">${t('addCouponBtn')}</button>
+    </div>
+    <div class="card overflow-x-auto">
+      <table class="w-full text-sm text-right">
+        <thead><tr class="border-b" style="border-color:var(--line)"><th class="p-3">${t('codeCol')}</th><th class="p-3">${t('discountCol')}</th><th class="p-3">${t('statusCol')}</th><th class="p-3">${t('actionsCol')}</th></tr></thead>
+        <tbody>${state.coupons.map(c=>{
+          const isExpired = c.expires_at && new Date(c.expires_at) < new Date();
+          const statusLabel = isExpired? 'منتهي' : (c.active? t('activeWord') : t('pausedWord'));
+          return `<tr class="border-b" style="border-color:var(--line)"><td class="p-3">${escapeHtml(c.code)}</td><td class="p-3">${c.discount_percent}%</td><td class="p-3">${statusLabel}</td><td class="p-3"><button onclick="deleteCoupon('${c.code.replace(/'/g,"\\'")}')" class="text-[color:var(--danger)]">${t('deleteWord')}</button></td></tr>`;
+        }).join('') || `<tr><td class="p-4 text-[color:var(--ink-soft)]">${t('noCouponsYet')||'لا توجد كوبونات'}</td></tr>`}</tbody>
+      </table>
+    </div>`;
+  } else if (adminTab==='settings'){
+    const s = state.settings; formPhones = [...(s.phones||[])];
+    content = `
+    <div class="card p-6 max-w-lg space-y-3">
+      <div class="font-bold mb-2">${t('storeSettings')}</div>
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('storeNameLabel')}</label>
+      <input id="setStoreName" value="${escapeHtml(s.store_name||'')}" class="w-full px-3 py-2 text-sm">
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('storeLogoLabel')}</label>
+      <div class="flex items-center gap-3">
+        <img id="logoPreview" src="${escapeHtml(s.logo_url||'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=100')}" class="w-12 h-12 rounded-full object-cover border" style="border-color:var(--line)">
+        <label class="btn-outline px-4 py-2 text-xs font-bold cursor-pointer">${t('uploadNewLogo')}<input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(this)"></label>
+      </div>
+      <input id="setLogoUrl" value="${escapeHtml(s.logo_url||'')}" placeholder="${t('orPasteLogoUrl')}" class="w-full px-3 py-2 text-sm">
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('heroImageLabel')}</label>
+      <div class="flex items-center gap-3">
+        <img id="heroImgPreview" src="${escapeHtml(s.hero_image_url||'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?w=200')}" class="w-20 h-14 rounded-lg object-cover border" style="border-color:var(--line)">
+        <label class="btn-outline px-4 py-2 text-xs font-bold cursor-pointer">${t('uploadNewImage')}<input type="file" accept="image/*" class="hidden" onchange="handleHeroImageUpload(this)"></label>
+      </div>
+      <input id="setHeroImageUrl" value="${escapeHtml(s.hero_image_url||'')}" placeholder="${t('orPasteImageUrl')}" class="w-full px-3 py-2 text-sm">
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('mainWhatsappLabel')}</label>
+      <input id="setWhatsapp" value="${escapeHtml(s.whatsapp||'')}" class="w-full px-3 py-2 text-sm">
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('emailLabel')}</label>
+      <input id="setEmail" value="${escapeHtml(s.email||'')}" class="w-full px-3 py-2 text-sm">
+      <label class="text-xs text-[color:var(--ink-soft)]">${t('currencyLabel')}</label>
+      <input id="setCurrency" value="${escapeHtml(s.currency||'USD')}" class="w-full px-3 py-2 text-sm">
+      <div class="pt-3 border-t" style="border-color:var(--line)">
+        <label class="text-xs text-[color:var(--ink-soft)]">${t('extraPhonesLabel')}</label>
+        <div id="phonesWrap" class="space-y-2 my-2"></div>
+        <button onclick="addPhoneRow()" class="btn-outline w-full py-2 text-xs font-bold">${t('addNumberBtn')}</button>
+      </div>
+      <div class="pt-3 border-t space-y-2" style="border-color:var(--line)">
+        <label class="text-xs text-[color:var(--ink-soft)]">سعر التوصيل</label>
+        <select id="setShippingMode" onchange="document.getElementById('shippingFlatWrap').classList.toggle('hidden', this.value!=='flat')" class="w-full px-3 py-2 text-sm">
+          <option value="none" ${(!s.shipping_mode||s.shipping_mode==='none')?'selected':''}>بدون رسوم توصيل</option>
+          <option value="flat" ${s.shipping_mode==='flat'?'selected':''}>سعر موحّد</option>
+        </select>
+        <div id="shippingFlatWrap" class="${s.shipping_mode==='flat'?'':'hidden'}">
+          <label class="text-xs text-[color:var(--ink-soft)]">سعر التوصيل الموحّد</label>
+          <input id="setShippingFlatPrice" type="number" step="0.01" min="0" value="${s.shipping_flat_price||0}" class="w-full px-3 py-2 text-sm">
+        </div>
+      </div>
+      <div class="pt-3 border-t space-y-2" style="border-color:var(--line)">
+        <label class="text-xs text-[color:var(--ink-soft)]">${t('socialLinksLabel')}</label>
+        <input id="setFacebook" value="${escapeHtml(s.social_facebook||'')}" placeholder="${t('facebookLinkPlaceholder')}" class="w-full px-3 py-2 text-sm">
+        <input id="setInstagram" value="${escapeHtml(s.social_instagram||'')}" placeholder="${t('instagramLinkPlaceholder')}" class="w-full px-3 py-2 text-sm">
+        <input id="setTiktok" value="${escapeHtml(s.social_tiktok||'')}" placeholder="${t('tiktokLinkPlaceholder')}" class="w-full px-3 py-2 text-sm">
+        <input id="setTwitter" value="${escapeHtml(s.social_twitter||'')}" placeholder="${t('twitterLinkPlaceholder')}" class="w-full px-3 py-2 text-sm">
+      </div>
+      <div class="pt-3 border-t space-y-2" style="border-color:var(--line)">
+        <label class="text-xs text-[color:var(--ink-soft)]">${t('locationLabel')}</label>
+        <textarea id="setAddress" placeholder="${t('addressPlaceholder2')}" class="w-full px-3 py-2 text-sm">${escapeHtml(s.address||'')}</textarea>
+        <input id="setMapsLink" value="${escapeHtml(s.maps_link||'')}" placeholder="${t('mapsLinkPlaceholder')}" class="w-full px-3 py-2 text-sm">
+      </div>
+      <button onclick="saveSettings()" class="btn-dark w-full py-3 font-bold mt-2">حفظ التغييرات</button>
+    </div>`;
+  }
+  return `<div class="py-6 grid grid-cols-1 md:grid-cols-[220px_1fr] gap-6">
+    <aside class="card p-4 h-fit space-y-1">
+      <div class="font-extrabold mb-3 serif">${escapeHtml(state.settings.store_name||'دار الحرف')}</div>
+      ${tabs.map(([k,label])=>`<button onclick="adminTab='${k}';showView('admin')" class="w-full text-right px-4 py-2 rounded-xl text-sm font-bold ${adminTab===k?'tab-active':'hover:bg-black/5'}">${label}</button>`).join('')}
+      <button onclick="adminLogout()" class="w-full text-right px-4 py-2 rounded-xl text-sm font-bold text-[color:var(--danger)]">${t('adminLogout')}</button>
+    </aside>
+    <div>${content}</div>
+  </div>`;
+}
+function adminLogout(){ logout(); }
+function filterAdminOrders(q){
+  q = q.trim();
+  document.querySelectorAll('.admin-order-card').forEach(el=>{
+    const num = el.getAttribute('data-order-number')||'';
+    el.style.display = (!q || num.includes(q)) ? '' : 'none';
+  });
+}
+
+/* ---- إدارة التصنيفات ---- */
+async function addCategory(){
+  const val = document.getElementById('newCategoryInput').value.trim();
+  const genre = document.getElementById('newCategoryGenre').value;
+  if (!val) return;
+  if (state.categories.some(c=>c.name===val && c.genre===genre)) return toast('التصنيف موجود مسبقاً لهذا النوع');
+  if (DEMO_MODE) state.categories.push({name:val, genre});
+  else {
+    const { error } = await supa.from('categories').insert({ name:val, genre, slug: val.replace(/\s+/g,'-') });
+    if (error){ console.error(error); toast('فشل إضافة التصنيف'); return; }
+  }
+  state.categories = await fetchCategories(); renderNavCategories();
+  toast('تمت إضافة التصنيف'); showView('admin');
+}
+async function deleteCategory(name, genre){
+  if (!confirm(`حذف تصنيف "${name}" (${genre})؟`)) return;
+  if (DEMO_MODE) state.categories = state.categories.filter(c=>!(c.name===name && c.genre===genre));
+  else {
+    const { error } = await supa.from('categories').delete().eq('name', name).eq('genre', genre);
+    if (error){ console.error(error); toast('فشل حذف التصنيف'); return; }
+  }
+  state.categories = await fetchCategories(); renderNavCategories();
+  toast('تم حذف التصنيف'); showView('admin');
+}
+
+/* ---- إدارة الكوبونات ---- */
+async function addCoupon(){
+  const code = document.getElementById('newCouponCode').value.trim().toUpperCase();
+  const percent = parseInt(document.getElementById('newCouponPercent').value)||0;
+  const expiryRaw = document.getElementById('newCouponExpiry').value;
+  if (!code || !percent) return toast('أدخل الكود ونسبة الخصم');
+  const expires_at = expiryRaw ? new Date(expiryRaw+'T23:59:59').toISOString() : null;
+  const coupon = { code, discount_percent:percent, active:true, expires_at };
+  if (DEMO_MODE) state.coupons.push(coupon);
+  else {
+    const { error } = await supa.from('coupons').insert(coupon);
+    if (error){ console.error(error); toast('فشل إضافة الكوبون'); return; }
+  }
+  state.coupons = await fetchCoupons(); toast('تمت إضافة الكوبون'); showView('admin');
+}
+async function deleteCoupon(code){
+  if (DEMO_MODE) state.coupons = state.coupons.filter(c=>c.code!==code);
+  else { const { error } = await supa.from('coupons').delete().eq('code', code); if (error){ console.error(error); toast('فشل حذف الكوبون'); return; } }
+  state.coupons = await fetchCoupons(); toast('تم حذف الكوبون'); showView('admin');
+}
+
+/* ---- إدارة الكتب (بدون ألوان/مقاسات — فقط إصدارات) ---- */
+let formEditions = [];
+let formPhones = [];
+function renderPhoneRows(){
+  const wrap = document.getElementById('phonesWrap'); if (!wrap) return;
+  wrap.innerHTML = formPhones.map((p,i)=>`<div class="flex gap-2">
+    <input value="${escapeHtml(p)}" oninput="formPhones[${i}]=this.value" placeholder="رقم هاتف" class="flex-1 px-3 py-2 text-sm">
+    <button onclick="removePhoneRow(${i})" class="text-[color:var(--danger)]">✕</button></div>`).join('');
+}
+function addPhoneRow(){ formPhones.push(''); renderPhoneRows(); }
+function removePhoneRow(i){ formPhones.splice(i,1); renderPhoneRows(); }
+function updateDiscountPreview(){
+  const box = document.getElementById('discountPreview'); if (!box) return;
+  const price = parseFloat(document.getElementById('pf_price')?.value)||0;
+  const oldPrice = parseFloat(document.getElementById('pf_old_price')?.value)||0;
+  if (oldPrice>price && price>0){
+    const pct = Math.round((1-price/oldPrice)*100);
+    box.innerHTML = `✅ سيظهر هذا الكتاب بصفحة "العروض" بخصم <b>${pct}%</b>`; box.style.color = 'var(--success)';
+  } else { box.innerHTML = `💡 ضع سعراً أصلياً أعلى من السعر الحالي ليظهر الكتاب بصفحة "العروض" تلقائياً.`; box.style.color = 'var(--ink-soft)'; }
+}
+function refreshPfCategoryOptions(selectedCategory=null){
+  const genre = document.getElementById('pf_genre').value;
+  const cats = state.categories.filter(c=>c.genre===genre);
+  const names = cats.map(c=>c.name);
+  if (selectedCategory && !names.includes(selectedCategory)) names.unshift(selectedCategory);
+  const sel = document.getElementById('pf_category');
+  if (!names.length){ sel.innerHTML = `<option value="">لا توجد تصنيفات لهذا النوع — أضف من تبويب التصنيفات</option>`; return; }
+  sel.innerHTML = names.map(name=>`<option value="${escapeHtml(name)}" ${selectedCategory===name?'selected':''}>${escapeHtml(name)}</option>`).join('');
+}
+function imgObjSrc(imgObj){ return typeof imgObj==='string' ? imgObj : imgObj.preview; }
+function renderEditionRows(){
+  document.getElementById('editionsWrap').innerHTML = formEditions.map((e,i)=>`
+    <div class="p-3 rounded-xl mb-2" style="background:var(--paper)">
+      <div class="flex flex-wrap gap-2 items-center mb-2">
+        <input list="editionPresetsList" placeholder="اسم الإصدار (مثال: غلاف ورقي)" value="${escapeHtml(e.name)}" oninput="formEditions[${i}].name=this.value" class="px-3 py-2 text-sm flex-1 min-w-[140px]">
+        <input type="number" min="0" placeholder="عدد النسخ المتوفرة" value="${e.stock??0}" oninput="formEditions[${i}].stock=parseInt(this.value)||0" class="px-3 py-2 text-sm w-40">
+        <button onclick="removeEditionRow(${i})" class="text-[color:var(--danger)] shrink-0 text-xs font-bold">✕ حذف الإصدار</button>
+      </div>
+      <div class="text-xs text-[color:var(--ink-soft)] mb-1">صور هذا الإصدار</div>
+      <div class="flex flex-wrap gap-2">
+        ${(e.images||[]).map((imgObj,j)=>{
+          const src = escapeHtml(imgObjSrc(imgObj));
+          return `<div class="relative w-16 h-24"><img src="${src}" class="w-16 h-24 object-cover rounded-lg border" style="border-color:var(--line)"><button onclick="removeEditionImage(${i},${j})" class="absolute -top-2 -left-2 w-5 h-5 rounded-full bg-white shadow text-[10px]" style="color:var(--danger)">✕</button></div>`;
+        }).join('')}
+        <label class="w-16 h-24 rounded-lg border-2 border-dashed flex items-center justify-center cursor-pointer text-[10px] text-center" style="border-color:var(--line)">📷 إضافة
+          <input type="file" accept="image/*" multiple class="hidden" onchange="handleEditionImageUpload(${i}, this)"></label>
+      </div>
+    </div>`).join('');
+}
+function addEditionRow(){ formEditions.push({name:'', images:[], stock:0}); renderEditionRows(); }
+function removeEditionRow(i){
+  (formEditions[i]?.images||[]).forEach(imgObj=>{ if (typeof imgObj!=='string' && imgObj.preview) URL.revokeObjectURL(imgObj.preview); });
+  formEditions.splice(i,1); renderEditionRows();
+}
+function removeEditionImage(i,j){
+  const imgObj = formEditions[i]?.images?.[j];
+  if (imgObj && typeof imgObj!=='string' && imgObj.preview) URL.revokeObjectURL(imgObj.preview);
+  formEditions[i].images.splice(j,1); renderEditionRows();
+}
+function handleEditionImageUpload(i, inputEl){
+  const files = Array.from(inputEl.files||[]); if (!files.length) return;
+  if (!formEditions[i].images) formEditions[i].images = [];
+  for (const file of files){ formEditions[i].images.push({ file, preview: URL.createObjectURL(file) }); }
+  renderEditionRows(); inputEl.value='';
+}
+async function uploadImageAndGetUrl(file, bucket='product-images'){
+  if (!file) return null;
+  if (DEMO_MODE){
+    return await new Promise((resolve,reject)=>{ const reader=new FileReader(); reader.onload=()=>resolve(reader.result); reader.onerror=reject; reader.readAsDataURL(file); });
+  }
+  try{
+    const ext = (file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'') || 'jpg';
+    const fileName = `${Date.now()}_${Math.floor(Math.random()*1e6)}.${ext}`;
+    const { error } = await supa.storage.from(bucket).upload(fileName, file);
+    if (error){ console.error(error); toast('فشل رفع الصورة: '+(error.message||'خطأ غير معروف')); return null; }
+    const { data } = supa.storage.from(bucket).getPublicUrl(fileName);
+    return data.publicUrl;
+  } catch(e){ console.error(e); toast('فشل رفع الصورة'); return null; }
+}
+async function finalizeEditionsForUpload(){
+  const finalEditions = [];
+  for (const e of formEditions){
+    if (!e.name) continue;
+    const finalImages = [];
+    for (const imgObj of (e.images||[])){
+      if (typeof imgObj==='string'){ finalImages.push(imgObj); continue; }
+      const url = await uploadImageAndGetUrl(imgObj.file, 'product-images');
+      if (!url) return null;
+      finalImages.push(url);
+    }
+    finalEditions.push({ name:e.name, images:finalImages, stock: parseInt(e.stock)||0 });
+  }
+  return finalEditions;
+}
+function revokePendingPreviews(){ formEditions.forEach(e=>(e.images||[]).forEach(imgObj=>{ if (imgObj && typeof imgObj!=='string' && imgObj.preview) URL.revokeObjectURL(imgObj.preview); })); }
+function openProductForm(id=null){
+  const p = id? state.products.find(x=>x.id===id) : null;
+  formEditions = p ? JSON.parse(JSON.stringify(p.editions||[])) : [{name:'غلاف ورقي', images:[], stock:0}];
+  document.getElementById('productFormWrap').innerHTML = `
+  <div class="card p-6 mt-4 max-w-2xl">
+    <div class="font-bold mb-3">${id? 'تعديل كتاب' : 'إضافة كتاب جديد'}</div>
+    <div class="grid sm:grid-cols-2 gap-3 mb-3">
+      <input id="pf_name" placeholder="عنوان الكتاب" value="${escapeHtml(p?.name||'')}" class="px-3 py-2 text-sm">
+      <input id="pf_author" placeholder="${t('authorLabel')}" value="${escapeHtml(p?.author||'')}" class="px-3 py-2 text-sm">
+      <input id="pf_price" type="number" placeholder="السعر الحالي" value="${p?.price||''}" oninput="updateDiscountPreview()" class="px-3 py-2 text-sm">
+      <select id="pf_genre" onchange="refreshPfCategoryOptions()" class="px-3 py-2 text-sm">${BOOK_GENRES.map(g=>`<option ${p?.genre===g?'selected':''}>${escapeHtml(g)}</option>`).join('')}</select>
+      <select id="pf_category" class="px-3 py-2 text-sm"></select>
+      <input id="pf_publisher" placeholder="${t('publisherLabel')}" value="${escapeHtml(p?.publisher||'')}" class="px-3 py-2 text-sm">
+      <input id="pf_language" placeholder="${t('languageLabel')}" value="${escapeHtml(p?.language||'العربية')}" class="px-3 py-2 text-sm">
+      <input id="pf_pages" type="number" placeholder="${t('pagesLabel')}" value="${p?.pages||''}" class="px-3 py-2 text-sm">
+      <div class="sm:col-span-2">
+        <input id="pf_old_price" type="number" placeholder="السعر الأصلي قبل الخصم (اختياري)" value="${p?.old_price||''}" oninput="updateDiscountPreview()" class="w-full px-3 py-2 text-sm">
+        <div id="discountPreview" class="text-xs mt-1 text-[color:var(--ink-soft)]">💡 ضع سعراً أصلياً أعلى من السعر الحالي ليظهر الكتاب بصفحة "العروض" تلقائياً.</div>
+      </div>
+      <input id="pf_isbn" placeholder="${t('isbnLabel')}" class="px-3 py-2 text-sm" value="${escapeHtml(p?.isbn||'')}">
+      <input id="pf_cost" type="number" placeholder="سعر التكلفة (اختياري)" value="${p?.cost_price||''}" class="px-3 py-2 text-sm">
+      <label class="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" id="pf_isnew" ${p?.is_new?'checked':''}> إصدار جديد</label>
+      <textarea id="pf_description" placeholder="نبذة عن الكتاب" class="px-3 py-2 text-sm sm:col-span-2">${escapeHtml(p?.description||'')}</textarea>
+    </div>
+    <div class="font-bold text-sm mb-2">إصدارات الكتاب (غلاف ورقي / فني / نسخة خاصة...) — لكل إصدار صوره وعدد نسخه الخاص</div>
+    <datalist id="editionPresetsList">${EDITION_PRESETS.map(e=>`<option value="${escapeHtml(e)}">`).join('')}</datalist>
+    <div id="editionsWrap" class="space-y-2 mb-2"></div>
+    <button onclick="addEditionRow()" class="btn-outline px-4 py-2 text-xs font-bold mb-4">+ إضافة إصدار</button>
+    <div class="flex gap-2 mt-2">
+      <button id="saveProductBtn" onclick="saveProduct(${id})" class="btn-dark px-6 py-2 text-sm font-bold">حفظ</button>
+      <button onclick="document.getElementById('productFormWrap').innerHTML=''" class="btn-outline px-6 py-2 text-sm font-bold">إلغاء</button>
+    </div>
+  </div>`;
+  refreshPfCategoryOptions(p?.category);
+  renderEditionRows(); updateDiscountPreview();
+  document.getElementById('productFormWrap').scrollIntoView({behavior:'smooth', block:'start'});
+}
+async function saveProduct(id){
+  const genre = document.getElementById('pf_genre').value;
+  const category = document.getElementById('pf_category').value;
+  const saveBtn = document.getElementById('saveProductBtn');
+  if (saveBtn){ saveBtn.disabled=true; saveBtn.textContent='جارِ الحفظ...'; }
+  const cleanEditions = await finalizeEditionsForUpload();
+  if (!cleanEditions){ if (saveBtn){ saveBtn.disabled=false; saveBtn.textContent='حفظ'; } return; }
+  const totalStock = cleanEditions.reduce((s,e)=>s+(e.stock||0),0);
+  const payload = {
+    name: document.getElementById('pf_name').value, author: document.getElementById('pf_author').value,
+    genre, category, price: parseFloat(document.getElementById('pf_price').value)||0,
+    old_price: parseFloat(document.getElementById('pf_old_price').value)||null,
+    publisher: document.getElementById('pf_publisher').value, language: document.getElementById('pf_language').value,
+    pages: parseInt(document.getElementById('pf_pages').value)||null, stock: totalStock,
+    isbn: document.getElementById('pf_isbn').value.trim() || (id? null : generateUniqueIsbn()),
+    cost_price: parseFloat(document.getElementById('pf_cost').value)||0, is_new: document.getElementById('pf_isnew').checked,
+    description: document.getElementById('pf_description').value, editions: cleanEditions,
+    discount_percent:0, rating: p_ratingKeep(id), reviews_count: p_reviewsKeep(id),
+  };
+  if (payload.old_price && payload.old_price>payload.price) payload.discount_percent = Math.round((1-payload.price/payload.old_price)*100);
+  if (DEMO_MODE){
+    if (id){ Object.assign(state.products.find(x=>x.id===id), payload); }
+    else { payload.id = Math.max(0,...state.products.map(p=>p.id))+1; payload.created_at = new Date().toISOString(); state.products.push(payload); }
+  } else {
+    let error;
+    if (id) ({ error } = await supa.from('books').update(payload).eq('id', id));
+    else ({ error } = await supa.from('books').insert(payload));
+    if (error){ console.error(error); toast('فشل حفظ الكتاب — تأكد من صلاحيات حسابك'); if (saveBtn){ saveBtn.disabled=false; saveBtn.textContent='حفظ'; } return; }
+    state.products = await fetchProducts();
+  }
+  revokePendingPreviews();
+  toast('تم حفظ الكتاب بنجاح'); showView('admin');
+}
+function p_ratingKeep(id){ const p = id? state.products.find(x=>x.id===id):null; return p?.rating||0; }
+function p_reviewsKeep(id){ const p = id? state.products.find(x=>x.id===id):null; return p?.reviews_count||0; }
+async function deleteProduct(id){
+  if (!confirm('هل تريد حذف هذا الكتاب؟')) return;
+  if (DEMO_MODE) state.products = state.products.filter(p=>p.id!==id);
+  else { const { error } = await supa.from('books').delete().eq('id', id); if (error){ console.error(error); toast('فشل حذف الكتاب'); return; } state.products = await fetchProducts(); }
+  toast('تم حذف الكتاب'); showView('admin');
+}
+async function updateOrderStatus(id, status){
+  let order; const now = new Date().toISOString();
+  const cancelledBy = status==='ملغي' ? 'admin' : null;
+  if (DEMO_MODE){
+    order = DEMO_ORDERS.find(x=>x.id===id);
+    if (order && order.status==='ملغي' && order.cancelled_by==='customer'){ toast('لا يمكن تغيير حالة طلب ألغاه الزبون'); return; }
+    if (order){ order.status=status; order.cancelled_by=cancelledBy; order.status_updated_at=now; }
+  } else {
+    const { data, error: fetchErr } = await supa.from('orders').select('status, cancelled_by').eq('id', id).single();
+    if (fetchErr) console.error(fetchErr);
+    if (data && data.status==='ملغي' && data.cancelled_by==='customer'){ toast('لا يمكن تغيير حالة طلب ألغاه الزبون'); return; }
+    const { error } = await supa.from('orders').update({status, cancelled_by:cancelledBy, status_updated_at:now}).eq('id', id);
+    if (error){ console.error(error); toast('فشل تحديث حالة الطلب'); return; }
+  }
+  toast('تم تحديث حالة الطلب'); showView('admin');
+}
+async function handleLogoUpload(inputEl){
+  const file = inputEl.files[0]; if (!file) return;
+  toast('جارِ رفع الشعار...');
+  const url = await uploadImageAndGetUrl(file, 'logo');
+  if (url){ document.getElementById('setLogoUrl').value=url; document.getElementById('logoPreview').src=url; toast('تم رفع الشعار ✅'); }
+}
+async function handleHeroImageUpload(inputEl){
+  const file = inputEl.files[0]; if (!file) return;
+  toast('جارِ رفع الصورة...');
+  const url = await uploadImageAndGetUrl(file, 'hero');
+  if (url){ document.getElementById('setHeroImageUrl').value=url; document.getElementById('heroImgPreview').src=url; toast('تم رفع الصورة ✅'); }
+}
+async function saveSettings(){
+  const payload = {
+    store_name: document.getElementById('setStoreName').value, logo_url: document.getElementById('setLogoUrl').value,
+    hero_image_url: document.getElementById('setHeroImageUrl').value, whatsapp: document.getElementById('setWhatsapp').value,
+    email: document.getElementById('setEmail').value, currency: document.getElementById('setCurrency').value,
+    phones: formPhones.map(p=>p.trim()).filter(Boolean),
+    social_facebook: document.getElementById('setFacebook').value.trim(), social_instagram: document.getElementById('setInstagram').value.trim(),
+    social_tiktok: document.getElementById('setTiktok').value.trim(), social_twitter: document.getElementById('setTwitter').value.trim(),
+    address: document.getElementById('setAddress').value.trim(), maps_link: document.getElementById('setMapsLink').value.trim(),
+    shipping_mode: document.getElementById('setShippingMode').value, shipping_flat_price: parseFloat(document.getElementById('setShippingFlatPrice').value)||0,
+  };
+  if (DEMO_MODE) state.settings = {...state.settings, ...payload};
+  else {
+    const { error } = await supa.from('settings').update(payload).eq('id', state.settings.id);
+    if (error){ console.error(error); toast('فشل حفظ بعض الإعدادات'); return; }
+  }
+  await applySettingsToUI(); renderNavCategories(); toast('تم حفظ الإعدادات');
+}
+
+/* -------------------- إعدادات عامة -------------------- */
+function toggleDark(){
+  document.documentElement.classList.toggle('dark');
+  const isDark = document.documentElement.classList.contains('dark');
+  localStorage.setItem('harf_dark', isDark?'1':'0');
+  document.getElementById('darkIcon').textContent = isDark? '☀️':'🌙';
+}
+function subscribeNewsletter(inputId='newsletterEmail'){
+  const val = document.getElementById(inputId).value.trim();
+  if (!val) return toast('أدخل بريدك الإلكتروني');
+  toast('تم الاشتراك بنجاح 🎉'); document.getElementById(inputId).value='';
+}
+function handleLogoClick(){ showView('home', {genre:null,cat:null,offers:false,search:''}); }
+function toggleMobileSearch(){
+  const bar = document.getElementById('mobileSearchBar'); const wasHidden = bar.classList.contains('hidden');
+  bar.classList.toggle('hidden');
+  const nav = document.getElementById('mobileNav'); if (nav && !nav.classList.contains('hidden')) nav.classList.add('hidden');
+  if (wasHidden) setTimeout(()=>document.getElementById('searchInputMobile')?.focus(), 50);
+}
+function closeMobileNav(){ document.getElementById('mobileNav')?.classList.add('hidden'); }
+document.getElementById('mobileNav')?.addEventListener('click', (e)=>{ if (e.target.closest('a')) closeMobileNav(); });
+window.addEventListener('scroll', ()=>{ const h=document.getElementById('mainHeader'); if (window.scrollY>10) h.classList.add('shadow-sm'); else h.classList.remove('shadow-sm'); });
+window.addEventListener('popstate', (e)=>{
+  state.filters = {cat:null, genre:null, offers:false, search:''};
+  const savedFilters = (e.state && e.state.filters) ? e.state.filters : {};
+  const targetView = (e.state && e.state.view) ? e.state.view : 'home';
+  showView(targetView, savedFilters, false);
+});
+
+/* -------------------- نقطة الانطلاق -------------------- */
+(async function init(){
+  if (localStorage.getItem('harf_dark')==='1'){ document.documentElement.classList.add('dark'); document.getElementById('darkIcon').textContent='☀️'; }
+  applyLangToDocument();
+  state.products = await fetchProducts();
+  state.categories = await fetchCategories();
+  state.coupons = await fetchCoupons();
+  await applySettingsToUI();
+  renderNavCategories();
+  updateCounts();
+  if (!DEMO_MODE){
+    const { data:{ session } } = await supa.auth.getSession();
+    if (session){ state.user = session.user; await checkAdminStatus(); }
+    supa.auth.onAuthStateChange(async (_e, session)=>{ state.user = session?.user||null; await checkAdminStatus(); updateAdminNavVisibility(); });
+  }
+  updateAdminNavVisibility();
+  const savedState = window.history.state;
+  if (savedState && savedState.view){
+    const restoredFilters = {cat:null, genre:null, offers:false, search:'', ...(savedState.filters||{})};
+    showView(savedState.view, restoredFilters, false);
+  } else {
+    history.replaceState({ view:'home', filters: state.filters }, '', '#home');
+    showView('home', {}, false);
+  }
+})();
+</script>
+<div id="imageZoomModal" class="fixed inset-0 bg-black/90 z-[75] hidden items-center justify-center p-4" onclick="closeImageZoom()">
+  <button onclick="closeImageZoom()" class="absolute top-4 left-4 text-white text-3xl leading-none z-10">✕</button>
+  <img id="zoomedImg" src="" class="max-w-full max-h-full object-contain" onclick="event.stopPropagation()">
+</div>
+</body>
+</html>
